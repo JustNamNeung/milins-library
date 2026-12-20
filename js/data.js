@@ -265,6 +265,18 @@ const SU = {
   ],
 
   variety: [
+    // ── ตอนของ On Pop (ขึ้นเป็นปุ่ม "On Pop" ในรายการช่วงนักแสดง · ว่างอยู่ = ปุ่มไม่ขึ้น) ──
+    //19112026
+    { category: "variety", type: "on_pop", ep: 0, guest_th: "BNK48 x CGM48", guest_en: "BNK48 x CGM48", year: 2026,image: "https://img.youtube.com/vi/HDyeX7AWKCk/maxresdefault.jpg",
+      watch_platforms: [
+         { name: "Ch7ON",   url: "https://www.ch7.com/th/originals/onpop/1795086353349/" },
+         { name: "YouTube", url: "https://www.youtube.com/live/HDyeX7AWKCk?si=12vbD0StDtdef--b" },] },
+    //04122026
+    { category: "variety", type: "on_pop", ep: 1, guest_th: "เติ้ล มติมันท์", guest_en: "TLE MATIMUN", year: 2026,image: "https://img.youtube.com/vi/mbEJCIJvMAY/maxresdefault.jpg",
+      watch_platforms: [
+         { name: "Ch7ON",   url: "https://www.ch7.com/th/originals/onpop/1796383223838/" },
+         { name: "YouTube", url: "https://www.youtube.com/live/mbEJCIJvMAY?si=Z7c6aXnZRTT8nrRO" },] },
+
 
     //26092026
     { category: "variety", type: "game_show", title_th: "รู้หน้า ไม่รู้ใคร EP.179", title_en: "WhosThat EP.179", year: 2026, image: "https://img.youtube.com/vi/DvXpUfkPlFw/maxresdefault.jpg", youtube_url: "https://youtu.be/DvXpUfkPlFw?si=eu6KNOGOANS9HsGl" },
@@ -1056,9 +1068,180 @@ const SU = {
     agency_x:  { handle: "@incent2015",    url: "https://x.com/incent2015" },
   },
 
+    // ── ตารางงาน (อัปเดตมือ) ───────────────────────────────────────────
+  // แก้อะไรในนี้แล้ว อย่าลืมเปลี่ยน updated · วันที่ใช้รูปแบบ "ปี-เดือน-วัน" (ค.ศ.)
+  schedule: {
+    updated: "2026-12-21",
+
+    // ลิงก์โพสต์ตารางงานประจำเดือนของค่ายใน X · เดือนที่ไม่ใส่จะลิงก์ไปหน้า X ของค่ายแทน
+    posts: {
+      "2026-12": "https://x.com/incent2015/status/2128120233093443617?a=IPfu8lM6_mGk3_xFSIE&s=20",
+      "2026-11": "https://x.com/incent2015/status/2116853115706376428?a=VWioM06s0g0V8SYOnvg&s=20",
+    },
+
+    // ใส่งานตามประกาศค่ายใน events อย่างเดียว (ไม่สร้างงานรายสัปดาห์อัตโนมัติ)
+    weekly: [],
+
+    // งานอื่น ๆ หนึ่งงานต่อหนึ่งก้อน (ช่องที่ไม่มีข้อมูลลบทิ้งได้)
+    events: [
+            {
+        date: "2026-11-06", type: "ออกอีเว้นท์",
+        title_th: "BEAUTRIUM 15th Anniversary Beauty Together", title_en: "BEAUTRIUM 15th Anniversary Beauty Together",
+        time: "16.00 น. เป็นต้นไป",
+        place_th: "Siam Square Walking Street", place_en: "Siam Square Walking Street",
+        meetup_th: "ไม่มีรวมพล", meetup_en: "No organized meet-up",
+        note_th: "สามารถให้กำลังใจบริเวณงานได้", note_en: "Fans can show support around the venue",
+        tags: ["BT15thKATExน้ำหนึ่งมิลิญ", "#BT15thKATExNamneungMilinD"],
+      },
+      {
+        date: "2026-11-12", type: "ไลฟ์",
+        tags: ["#KAOxNamneungNoey"],
+        title_th: "KAO Exclusive Live น้ำหนึ่ง–เนย", title_en: "KAO Exclusive Live: Namneung–Noey",
+        time: "20.00 - 21.00 น.",
+        place_th: "Shopee Live", place_en: "Shopee Live",
+        // watch_url: "ลิงก์ Shopee Live",
+      },
+      {
+        date: "2026-11-11", type: "วันเกิด",
+        title_th: "วันเกิดน้ำหนึ่ง 🤍", title_en: "Namneung's Birthday 🤍",
+        tags: ["#Happy30thMilinDay"],
+
+      },
+      {
+        date: "2026-11-11", type: "สเปเชียล",
+        title_th: "น้ำหนึ่งมาดูจอ LED Screen Project", title_en: "Namneung visits the LED Screen Project",
+        time: "16.00 น.",
+        place_th: "Union Mall ชั้น 1, G Floor", place_en: "Union Mall, 1st Floor, G Floor",
+        note_th: "มาพบปะและให้กำลังใจได้บริเวณพื้นที่จัดโปรเจกต์",
+        note_en: "Come meet and support her at the project area.",
+        tags: ["#Happy30thMilinDay"],
+      },
+      {
+        date: "2026-11-15", type: "แฟนมีต",
+        title_th: "Fan Meeting Chapter 30", title_en: "Fan Meeting Chapter 30",
+        time: "16.00 น. เป็นต้นไป",
+        place_th: "NT AUDITORIUM อาคาร 9 ชั้น 2", place_en: "NT AUDITORIUM, 2nd Floor, Building 9",
+        note_th: "สำหรับผู้ที่ซื้อบัตรเข้าชมงานเท่านั้น", note_en: "Ticket holders only",
+        album: "fanmeet-2026-11",       // ตรงกับ id ใน event_gallery
+        tags: ["#TheFeelingofUswithNamneung"],
+      },
+      {
+        date: "2026-11-19", type: "รายการ",
+        title_th: "On Pop EP.0 | BNK48 x CGM48", title_en: "On Pop EP.0 | BNK48 x CGM48",
+        time: "16.00 น. เป็นต้นไป",
+        place_th: "สตูดิโอช่อง 7HD ตึก Warrix สยามสแควร์", place_en: "Channel 7HD Studio, Warrix Building, Siam Square",
+        meetup_th: "ไม่มีรวมพล", meetup_en: "No organized meet-up",
+        note_th: "สามารถให้กำลังใจบริเวณงานได้", note_en: "Fans can show support around the venue",
+        watch_url: "https://www.ch7.com/th/originals/onpop/1795086353349/",
+        tags: ["HOST NAMNEUNG X BNK48CGM48", "#OnPop", "#HostNamneungOnPop", "#OnPopXBNK48XCGM48"],
+      },
+      {
+        date: "2026-11-20", type: "ไลฟ์",
+        title_th: "A Smile Date with NamneungNoey (usmile x NamneungNoey)", title_en: "A Smile Date with NamneungNoey (usmile x NamneungNoey)",
+        time: "19.30 - 20.30 น.",
+        place_th: "TikTok Live: @usmilethailand_official", place_en: "TikTok Live: @usmilethailand_official",
+        watch_url: "https://www.tiktok.com/@usmilethailand_official",
+        tags: ["A SMILE DATE WITH NNN", "#usmileXNamneungNoey"],
+      },
+      {
+        date: "2026-12-04", type: "รายการ",
+        title_th: "On Pop Special EP.1", title_en: "On Pop Special EP.1",
+        time: "16.00 น. เป็นต้นไป",
+        place_th: "สตูดิโอช่อง 7HD ตึก Warrix สยามสแควร์", place_en: "Channel 7HD Studio, Warrix Building, Siam Square",
+        meetup_th: "ไม่มีรวมพล", meetup_en: "No organized meet-up",
+        note_th: "สามารถให้กำลังใจบริเวณงานได้", note_en: "Fans can show support around the venue",
+        watch_url: "https://www.ch7.com/th/originals/onpop/1796383223838/",
+        tags: ["ONPOP X TLEMTM", "#OnPop", "#OnPopXTleMatimun", "#HostNamneungOnPop"],
+      },
+      {
+        date: "2026-12-11", type: "งานปิด",
+        title_th: "WATSONSXKATE × ALLIE × SUISAI", title_en: "WATSONSXKATE × ALLIE × SUISAI",
+        note_th: "งานปิด เฉพาะผู้โชคดีจากกิจกรรม", note_en: "Private event for activity winners only",
+        tags: ["#WATSONSxKATExNAMNEUNG"],
+      },
+      {
+        date: "2026-12-12", type: "ไลฟ์",
+        title_th: "ไลฟ์ฉลอง 100,000 Subscribers ช่อง SERTIST", title_en: "SERTIST 100,000 Subscribers Celebration Live",
+        time: "15.00 - 16.30 น.",
+        place_th: "H&M Music Studio CentralWorld", place_en: "H&M Music Studio, CentralWorld",
+        note_th: "พบกับน้ำหนึ่ง แก้ว ปูเป้ และโมบาย · แฟน ๆ รับชมและให้กำลังใจรอบบริเวณงานได้",
+        note_en: "With Namneung, Kaew, Pupe and Mobile. Fans can watch around the venue.",
+        watch_url: "https://www.youtube.com/live/cCY7qc1FKsM?si=vBnMiO0JLWBP_5My",
+        tags: ["#Sertist100kLive"],
+      },
+      {
+        date: "2026-12-14", type: "ถ่ายงาน",
+        title_th: "ถ่ายงาน XXX", title_en: "XXX Photo Shoot",
+      },
+      {
+        date: "2026-12-24", type: "รายการ",
+        title_th: "On Pop", title_en: "On Pop",
+        time: "16.00 น. เป็นต้นไป",
+        place_th: "สตูดิโอช่อง 7HD ตึก Warrix สยามสแควร์", place_en: "Channel 7HD Studio, Warrix Building, Siam Square",
+        // meetup_th: "ไม่มีรวมพล", meetup_en: "No organized meet-up",
+        note_th: "สามารถให้กำลังใจบริเวณงานได้", note_en: "Fans can show support around the venue",
+        watch_url: "https://www.ch7.com/th/originals/onpop/",
+        tags: ["#OnPop", "#HostNamneungOnPop"],
+      },
+    ],
+  },
+
   // แนะนำ (เดิมชื่อ Upcoming)
   upcoming: [
-     {
+    // การ์ดรายการ On Pop
+    // เอา // ออกเมื่อพร้อมโชว์ · ปุ่ม "ไปที่ฮับรายการ" จะขึ้นเมื่อ show_hub.enabled = true
+    // ปักหมุดไว้อันแรกเสมอ · "ตอนถัดไป" คำนวณจาก schedule.weekly อัตโนมัติ
+    {
+      type:        "show",
+      category:    "content",
+      title_th:    "On Pop | Hosted by Namneung Milin",
+      title_en:    "On Pop | Hosted by Namneung Milin",
+      badge_th:    "รายการใหม่ · น้ำหนึ่งเป็นพิธีกร",
+      badge_en:    "New show · Namneung hosts",
+      pill_th:     "ทุกวันพฤหัสบดี",          
+      pill_en:     "Every Thursday",
+      premiere_th: "ออนแอร์ทุกวันพฤหัสบดี ·  สตูดิโอช่อง 7HD ตึก Warrix สยามสแควร์",
+      premiere_en: "Every Thursday · Channel 7HD Studio, Warrix Building, Siam Square",
+      platform:    "ออนไลน์ทาง Ch7ON · YouTube Ch7HD",
+      image:       "images/onpop/onpop-card.jpg",
+      desc_th: "เปิดสวิตช์ความ POPULAR ของเหล่าศิลปินที่ทุกคนชื่นชอบ ON POP รายการที่น้ำหนึ่งรับหน้าที่เป็นพิธีกร ชวนแขกรับเชิญมาร่วมพูดคุยและแบ่งปันเรื่องราวในทุกตอน",
+      desc_en: "Switch on the POPULAR side of the artists you love! Join Namneung as she hosts ON POP, welcoming guests to chat and share their stories in every episode.",
+      next_th: "ตอนถัดไป: พฤ. 24 ธ.ค. · 16.00 น. · แขกรับเชิญ SLAMDUCK",      // ← เพิ่ม
+      next_en: "Next episode: Thu 24 Dec · 4:00 PM · Guest: SLAMDUCK",      // ← เพิ่ม
+      watch_platforms: [
+        { name: "Ch7ON",          url: "https://www.ch7.com/th/originals/onpop/" },
+        { name: "YouTube Ch7HD", url: "https://www.youtube.com/@ch7hd/streams" },
+       ],
+      app: {      // แถบชวนโหลดแอปท้ายการ์ด (ลบ key ไหนทิ้ง = ลิงก์นั้นไม่ขึ้น)
+      ios:     "https://apps.apple.com/th/app/ch7on/id1319756939?l=th",
+      android: "https://play.google.com/store/apps/details?id=com.bbtv.bugabootvinter",
+      web:     "https://www.ch7.com/th/originals/onpop/",
+      },
+    },
+    {
+      type:        "event",
+      category:    "event",
+      title_th:    "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE",
+      title_en:    "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE",
+      badge_th:    "เร็วๆ นี้",
+      badge_en:    "Coming soon",
+      desc_th:     "รอประกาศรายละเอียด",
+      desc_en:     "Details to be announced",
+      images:      ["images/sertist-group.jpg"],
+      // images:      ["images/sertist-group.jpg", "images/sertist-solo.jpg"],
+      // premiere_th: "วัน...ที่ ... 2569 เวลา ... น.",
+      // premiere_en: "Day, Month D, 2026 at ... ",
+      // venue_th:    "สถานที่จัดงาน",
+      // venue_en:    "Venue",
+      // price:       "฿... / ฿...",
+      // platform:    "Ticketmelon",
+      // ticket_sale_th: "เปิดจำหน่ายบัตรวัน... เวลา ... น.",
+      // ticket_sale_en: "Tickets available from ... at ...",
+      // ticket_urls: [
+      //   { name: "Ticketmelon", url: "https://..." },
+      // ],
+    },
+    {
       category:    "mv",
       title_th:    "สมดุลรัก (Balance) - Namneung Milin",
       title_en:    "สมดุลรัก (Balance) - Namneung Milin",
@@ -1073,7 +1256,7 @@ const SU = {
       role_th:     "น้ำหนึ่ง มิลิญ",
       role_en:     "Namneung Milin",
     },
-    {
+    /*{
       type:        "event",
       category:    "event",
       title_th:    "Namneung Fan Meeting THE FEELING OF US: Written With You, Chapter 30",
@@ -1117,7 +1300,7 @@ const SU = {
       desc_th:     "เสื้อ Baseball Jersey ปี 2026 ออกแบบโดยน้ำหนึ่ง พร้อม Photo Card (สุ่ม 1 จาก 3 แบบ) และสติกเกอร์ MILINLAND ปี 2026",
       desc_en:     "2026 Baseball Jersey designed by Namneung, with a random photo card (1 of 3) and a MILINLAND 2026 sticker.",
       buy_url:     "https://shop.line.me/@mimi.official/product/1008363827",
-    },
+    }, */
     {
       type:        "video",
       category:    "content",
@@ -1133,17 +1316,97 @@ const SU = {
       youtube_id:  "_sNRIIuVGB4",
       youtube_url: "https://youtu.be/_sNRIIuVGB4?si=2NpyKk02qvFXM-Aa",
     },
+
     // ซ่อนไว้ก่อน รอประกาศแฟนมีตติ้งอย่างเป็นทางการ
-    // {
-    //   type:      "placeholder",
-    //   category:  "event",
-    //   title_th:  "แฟนมีตติ้ง",
-    //   title_en:  "Fan Meeting",
-    //   badge_th:  "รอประกาศ",
-    //   badge_en:  "Announcement Coming Soon",
-    //   desc_th:   "รายละเอียดจะประกาศเร็วๆ นี้",
-    //   desc_en:   "Details to be announced soon.",
-    // },
+    //    {
+    //  type:      "placeholder",
+    //  category:  "event",
+    //  title_th:  "SERTIST Fan Meeting",
+    //  title_en:  "SERTIST Fan Meeting",
+    //  badge_th:  "กุมภาพันธ์ 2570",
+    //  badge_en:  "February 2027",
+    //  desc_th:   "รายละเอียดจะประกาศเร็ว ๆ นี้",
+    //  desc_en:   "Details to be announced soon.",
+    //},
+
+  ],
+
+  // ── ฮับรายการพิธีกร ────────────────────────────────────────────────
+  // enabled: true เมื่อพร้อม · ซ่อนอยู่จนกดปุ่ม "ไปที่ฮับรายการ" จากการ์ดในแนะนำ
+  // ทุกรายการใส่เลขตอน ep ได้ ปุ่มเลือกตอนจะสร้างเองจากเลขที่มี (ตอนใหม่แค่เพิ่มบรรทัด)
+  // รูปปก: ใส่ image เอง หรือปล่อยว่างถ้า url เป็นลิงก์ YouTube จะดึงภาพปกให้อัตโนมัติ
+  show_hub: {
+    enabled:  true,
+    title_th: "On Pop",
+    title_en: "On Pop",
+    short_name: "On Pop",      // ใช้สร้างชื่อการ์ดอัตโนมัติ: "On Pop EP.X | แขกรับเชิญ: ชื่อแขก"
+    desc_th:  "รวมรายการเต็ม Short Videos โปรโมท และโพสต์จากทางรายการ",
+    desc_en:  "Full episodes, Short Videos, promos and posts from the show",
+
+    // ภาพประกาศใหญ่ (รูปที่ประกาศว่าน้ำหนึ่งเป็นพิธีกร) — ไม่ใส่ image = ไม่แสดง
+    announce: {
+      image:      "images/onpop/host-announce.png",
+      caption_th: "[Host Namneung · 16/11/2026]",
+      caption_en: "[Host Namneung · 16/11/2026]",
+    },
+
+    // ช่องทางรับชม — ใส่ url แล้วปุ่มจึงขึ้น
+    watch: [
+      { name: "Ch7ON",          sub_th: "รับชมผ่านเว็บไซต์และแอป", sub_en: "Watch on the web & app", icon: "ti-device-tv",      url: "https://www.ch7.com/th/originals/onpop/" },
+      { name: "YouTube ช่อง 7", sub_th: "ดูย้อนหลังและ Short Videos", sub_en: "Catch up & short videos", icon: "ti-brand-youtube", url: "https://www.youtube.com/@ch7hd/streams" },
+    ],
+  
+    episodes: [
+      { ep: 0, guest_th: "BNK48 x CGM48", guest_en: "BNK48 x CGM48", date_th: "19/11/2026", date_en: "19/11/2026", url: "https://www.ch7.com/th/originals/onpop/1795086353349/", image: "https://img.youtube.com/vi/HDyeX7AWKCk/maxresdefault.jpg" },
+      { ep: 1, guest_th: "เติ้ล มติมันท์", guest_en: "TLE MATIMUN", date_th: "04/12/2026", date_en: "04/12/2026", url: "https://www.ch7.com/th/originals/onpop/1796383223838/", image: "https://img.youtube.com/vi/mbEJCIJvMAY/maxresdefault.jpg" },
+      // (ไม่ใส่ title ระบบตั้งชื่อ "On Pop EP.1 | แขกรับเชิญ: ชื่อแขก" ให้เอง · ใส่ title_th/title_en ถ้าอยากตั้งเอง)
+    ],
+    highlights: [
+      { ep: 0, title_th: "Short Videos EP.0", title_en: "Short Videos EP.0", url: "https://www.ch7.com/th/shortvideo/watch/?id=82cd588b-57e1-4d56-9278-fa2220f0b883", image: "images/onpop/ep0.jpg" },
+      { ep: 1, title_th: "Short Videos EP.1", title_en: "Short Videos EP.1", url: "https://www.ch7.com/th/shortvideo/watch/?id=9849411f-c75c-4c34-9258-7541cf6102d1", image: "images/onpop/ep1.jpg" },
+
+    ],
+    promo: [
+      { ep: 0, title_th: "รายการ ON POP ประเดิมครั้งแรก กับแขกรับเชิญ BNK48", title_en: "ON POP Debuts with BNK48 as Its First Guests", url: "https://youtu.be/m_dzE-OdPJI?si=WssFjlUcP_kh7cpX", image: "https://img.youtube.com/vi/m_dzE-OdPJI/maxresdefault.jpg" },
+      { ep: 0, title_th: "รายการใหม่ทาง CH7ON ON POP", title_en: "New Program on CH7ON ON POP", url: "https://youtu.be/-RTpLeYlKLY?si=SUEkHsXa2MnW_VUr", image: "https://img.youtube.com/vi/-RTpLeYlKLY/maxresdefault.jpg" },
+      { ep: 0, title_th: "น้ำหนึ่ง มิลิญ ในฐานะ HOST รายการ ON POP พร้อมเปิดตัวแขกรับเชิญกลุ่มแรก BNK48 - CGM48", title_en: "Namneung Milin as the Host of ON POP, Welcoming Its First Guests from BNK48 and CGM48", url: "https://youtu.be/fmAXsjIju90?si=23FzzByCUT8opASf", image: "https://img.youtube.com/vi/fmAXsjIju90/maxresdefault.jpg" },
+      { ep: 0, title_th: "น้ำหนึ่ง มิลิญ เตรียมเป็นพิธีกรทาง CH7ON", title_en: "Namneung Milin to Host a New Show on CH7ON", url: "https://youtu.be/uBHOGe_ATLg?si=GtMssdD2W_3VNSeJ", image: "https://img.youtube.com/vi/uBHOGe_ATLg/maxresdefault.jpg" },
+      { ep: 1, title_th: "เติ้ล มติมันท์ ประเดิมรายการ รายการ ON POP EP.1 เมาท์มอยสุดจอย กับ น้ำหนึ่ง มิลิญ", title_en: "Tle Matimant Kicks Off ON POP EP.1 with a Fun-Filled Chat with Namneung Milin", url: "https://youtu.be/kgLLIO7WdEs?si=QZMi1DQmRGba2pOi", image: "https://img.youtube.com/vi/kgLLIO7WdEs/maxresdefault.jpg" },
+      { ep: 1, title_th: "น้ำหนึ่ง มิลิญ พร้อมเปิดสตูฯ ต้อนรับหนุ่มหล่อ เติ้ล มติมันท์ ในรายการ ON POP", title_en: "Namneung Milin Welcomes Tle Matimant as a Guest on ON POP", url: "https://youtu.be/KPO98Iib9ns?si=xdSQQKOM3J8pboYl", image: "https://img.youtube.com/vi/KPO98Iib9ns/maxresdefault.jpg" },
+
+    ],
+    // รูปที่ทางรายการโพสต์ลง Facebook / X — กดแล้วออกไปที่โพสต์ต้นทาง
+    social: [
+      // { ep: 0, platform: "Facebook", title_th: "[ข้อความโพสต์]", title_en: "[Post text]", url: "https://...", image: "images/show-post1.jpg" },
+      { ep: 0, platform: "X",        title_th: "ภาพบรรยากาศ “SOFT OPENING SPECIAL EP.0 ", title_en: "Moments from the SOFT OPENING SPECIAL EP.0 of ON POP", url: "https://x.com/Ch7HD/status/2123637363951984975?a=CEgz3Zocm7miu34pRaA&s=20", image: "images/ep0.jpg" },
+      { ep: 1, platform: "X",        title_th: "ภาพบรรยากาศ “ON POP SPECIAL EP.1 ", title_en: "Moments from the SPECIAL EP.1 of ON POP", url: "https://x.com/Ch7HD/status/2128820908748046596?a=eep9yBjNmYHLumHgerU&s=20", image: "images/onpop/ep1.jpg" },
+
+    ],
+  },
+
+  // ── ภาพจากอีเว้นท์ (อัลบั้มการ์ด · หน้าแรกโชว์ 3 งานล่าสุด) ───────────
+  // date_th ใช้รูปแบบ วว/ดด/ปปปป · cover: ไม่ใส่ = ใช้รูปแรก · id ใช้เชื่อมกับตารางงาน
+  // ว่างอยู่ = ซ่อนทั้งบล็อก · 1 อีเว้นท์ต่อ 1 ก้อน
+  event_gallery: [
+     {
+     id:       "fanmeet-2026-11",
+     name_th:  "Fanmeet",  name_en:  "Fanmeet",
+     date_th:  "15/11/2026",      date_en:  "15/11/2026",
+    //   place_th: "[สถานที่]",     place_en: "[Venue]",
+     photos: [
+      { src: "images/fanmeet/fm1.jpg", alt: "" },
+      { src: "images/fanmeet/fm2.jpg", alt: "" },
+      { src: "images/fanmeet/fm3.jpg", alt: "" },
+       ],
+     },
+    /*{
+    id: "ram-naga-2026",
+    name_th: "รำบวงสรวงพญาศรีสัตตนาคราช", name_en: "Phaya Si Sattanakharat Worship Dance",
+    date_th: "12/07/2026", date_en: "12/07/2026",  
+    photos: [
+      { src: "images/dance.jpg", alt: "น้ำหนึ่งรำบวงสรวง" },
+    ],
+  }, */
   ],
 
   // The Fire — Content Hub (ซ้อนอยู่ใต้ Works section)

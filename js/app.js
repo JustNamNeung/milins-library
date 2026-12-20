@@ -28,6 +28,11 @@ function toggleLang() {
   renderSocial();
   renderContact();
   renderUpcoming();
+  renderSchedule();
+  renderShortcuts();
+  renderEventGallery();
+  renderShowHub();
+  renderThefirePreview();
   renderVlog();
   renderSertist();
   renderBNK48();
@@ -283,6 +288,7 @@ const varietyCategories = {
   ],
   actress: [
     { key: 'all',          th: 'ทั้งหมด',                     en: 'All' },
+    { key: 'on_pop',       th: 'On Pop',                      en: 'On Pop' },
     { key: 'star_journey', th: 'Star Journey by Popcycle',    en: 'Star Journey by Popcycle' },
     { key: 'interview',    th: 'สัมภาษณ์',                    en: 'Interview' },
     { key: 'game_show',    th: 'เกมโชว์',                     en: 'Game Show' },
@@ -322,7 +328,8 @@ function getVarietyEraItems(era) {
 }
 
 function getFilteredVariety(era, tab) {
-  const items = getVarietyEraItems(era).slice().sort((a, b) => (parseInt(b.year) || 0) - (parseInt(a.year) || 0));
+  const items = getVarietyEraItems(era).slice().sort((a, b) =>
+    (parseInt(b.year) || 0) - (parseInt(a.year) || 0) || (Number(b.ep) || 0) - (Number(a.ep) || 0));
   return tab === 'all' ? items : items.filter(v => v.type === tab);
 }
 
@@ -357,9 +364,19 @@ function goVarietyPage(page) {
   renderVarietyHub();
 }
 
+// ชื่อการ์ดตอนของรายการ: ถ้าไม่ใส่ title เอง ระบบสร้าง "On Pop EP.X | แขกรับเชิญ: ชื่อแขก" ให้
+function epCardTitle(w) {
+  const own = t(w.title_th, w.title_en);
+  if (own) return own;
+  if (w.ep === undefined || w.ep === null || w.ep === '') return '';
+  const guest = t(w.guest_th, w.guest_en || w.guest_th);
+  const name = (w.show_name || 'On Pop') + ' EP.' + w.ep;
+  return guest ? `${name} | ${guest}` : name;
+}
+
 function varietyCardHtml(w) {
   const imgHtml = w.image
-    ? `<img src="${w.image}" alt="${t(w.title_th, w.title_en)}" onerror="this.style.display='none'" />`
+    ? `<img src="${w.image}" alt="${epCardTitle(w)}" onerror="this.style.display='none'" />`
     : `<i class="ti ti-microphone-2" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:30px;color:var(--red);opacity:0.35;"></i>`;
   const playBtn = w.youtube_url
     ? `<div class="work-play"><div class="work-play-btn"><i class="ti ti-player-play"></i></div></div>`
@@ -370,11 +387,17 @@ function varietyCardHtml(w) {
   const imgWrapper = w.youtube_url
     ? `<a href="${w.youtube_url}" target="_blank" rel="noopener" style="display:block;"><div class="work-img">${imgHtml}${playBtn}${featuredBadge}</div></a>`
     : `<div class="work-img">${imgHtml}${playBtn}${featuredBadge}</div>`;
+  const cardTitle = epCardTitle(w);
+  const watchBtns = (w.watch_platforms || []).filter(x => x.url && x.url.startsWith('http')).map((x, i) => `
+      <a class="${i === 0 ? 'ucard-btn' : 'ucard-btn-outline'}" href="${x.url}" target="_blank" rel="noopener">
+        <i class="ti ti-player-play"></i> ${x.name}
+      </a>`).join('');
   return `<div class="work-card fade-in">
     ${imgWrapper}
     <div class="work-info">
-      <div class="work-title">${t(w.title_th, w.title_en)}</div>
+      <div class="work-title">${cardTitle}</div>
       <div class="work-year">${w.year}</div>
+      ${watchBtns ? `<div class="variety-card-btns">${watchBtns}</div>` : ''}
     </div>
   </div>`;
 }
@@ -431,6 +454,12 @@ function renderVarietyHub() {
     </button>
   `).join('')}</div>`;
 
+  const hubLinkHtml = (varietyTab === 'on_pop' && showHubEnabled()) ? `
+    <div class="variety-hublink">
+      <i class="ti ti-microphone-2"></i> ${t('น้ำหนึ่งเป็นพิธีกรรายการนี้', 'Namneung hosts this show')} ·
+      <button type="button" onclick="openShowHub('works')">${t('ดูคอนเทนต์ On Pop ทั้งหมด', 'See all On Pop content')} →</button>
+    </div>` : '';
+
   const filtered = getFilteredVariety(varietyEra, varietyTab);
   const totalPages = Math.ceil(filtered.length / VARIETY_PER_PAGE);
   if (varietyPage > totalPages) varietyPage = 1;
@@ -464,6 +493,7 @@ function renderVarietyHub() {
     <div class="hub-desc">${t(eraText.desc_th, eraText.desc_en)}</div>
     ${featuredHtml}
     ${tabsHtml}
+    ${hubLinkHtml}
     <div class="work-grid">${gridHtml}</div>
     ${paginationHtml}
   `;
@@ -622,6 +652,11 @@ function init() {
   renderSocial();
   renderContact();
   renderUpcoming();
+  renderSchedule();
+  renderShortcuts();
+  renderEventGallery();
+  renderShowHub();
+  renderThefirePreview();
   initFadeIn();
 }
 
@@ -792,6 +827,7 @@ function renderUpcoming() {
     }
 
     if (u.type === 'event') {
+      const slides = (u.images || []).filter(Boolean); // หลายรูป (images: [...]) = สไลด์ · รูปเดียวใช้ image เหมือนเดิม
       const rows = [
         u.premiere_th ? ['ti-calendar-event', t(u.premiere_th, u.premiere_en)] : null,
         u.venue_th ? ['ti-map-pin', t(u.venue_th, u.venue_en)] : null,
@@ -813,15 +849,69 @@ function renderUpcoming() {
             ${u.platform ? `<div class="ucard-premiere">${u.platform}</div>` : ''}
           </div>
           <div class="ucard-video">
-            <div class="ucard-thumb" ${u.image ? `style="background-image:url('${u.image}');background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#3d1015;"` : ''}>
-              ${u.image ? '' : `<i class="ti ti-calendar-event" style="font-size:36px;color:rgba(255,255,255,0.35);"></i>`}
-            </div>
+            ${slides.length > 1 ? ucardSliderHtml(slides, t(u.title_th, u.title_en)) : `<div class="ucard-thumb" ${u.image || slides[0] ? `style="background-image:url('${u.image || slides[0]}');background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#3d1015;"` : ''}>
+              ${u.image || slides[0] ? '' : `<i class="ti ti-calendar-event" style="font-size:36px;color:rgba(255,255,255,0.35);"></i>`}
+            </div>`}
           </div>
           <div class="ucard-info">
             <div class="ucard-title">${t(u.title_th, u.title_en)}</div>
             <div class="ucard-event-rows">${rows}</div>
             ${u.desc_th ? `<p class="ucard-desc">${t(u.desc_th, u.desc_en)}</p>` : ''}
             ${ticketBtns ? `<div class="ucard-btn-row">${ticketBtns}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    if (u.type === 'show') {
+      const watchList = (u.watch_platforms || []).filter(x => x.url && x.url.startsWith('http'));
+      const mainBtn = watchList.length ? `
+        <a class="ucard-btn" href="${watchList[0].url}" target="_blank" rel="noopener">
+          <i class="ti ti-player-play"></i> ${t('ดูทาง', 'Watch on')} ${watchList[0].name}
+        </a>` : '';
+      const subBtns = watchList.slice(1).map(x => `
+        <a class="ucard-btn-outline" href="${x.url}" target="_blank" rel="noopener">${x.name}</a>`).join('');
+      const hubBtn = showHubEnabled() ? `
+        <button class="ucard-btn-hub small" onclick="openShowHub()">
+          ${t('ดูทุกตอน', 'All episodes')} <i class="ti ti-chevron-right"></i>
+        </button>` : '';
+      const ap = u.app || {};
+      const appLinks = [
+        ap.ios     ? `<a href="${ap.ios}" target="_blank" rel="noopener">App Store</a>` : '',
+        ap.android ? `<a href="${ap.android}" target="_blank" rel="noopener">Google Play</a>` : '',
+        ap.web     ? `<a href="${ap.web}" target="_blank" rel="noopener">${t('ดูในเว็บ', 'Watch on web')}</a>` : '',
+      ].filter(Boolean).join('');
+      const appStrip = appLinks ? `
+        <div class="ucard-app"><span>${t('โหลดแอป Ch7ON', 'Get the Ch7ON app')}:</span>${appLinks}</div>` : '';
+      const nextText = u.next_th ? t(u.next_th, u.next_en || u.next_th) : nextEpisodeText();
+      const nextBox = nextText ? `
+        <div class="ucard-next"><i class="ti ti-calendar-event"></i> ${nextText}</div>` : '';
+      const metaBits = [
+        u.premiere_th ? `<span><i class="ti ti-calendar-event"></i> ${t(u.premiere_th, u.premiere_en)}</span>` : '',
+        u.platform ? `<span><i class="ti ti-device-tv"></i> ${u.platform}</span>` : '',
+      ].filter(Boolean).join('<span class="ucard-meta-dot">·</span>');
+      return `
+        <div class="upcoming-card fade-in">
+          <div class="ucard-topbar">
+            <div class="ucard-dot-label">
+              <div class="ucard-dot"></div>
+              ${t(u.badge_th, u.badge_en)}
+            </div>
+            ${u.pill_th ? `<div class="ucard-premiere">${t(u.pill_th, u.pill_en)}</div>` : ''}
+          </div>
+          <div class="ucard-video">
+            <div class="ucard-thumb" ${u.image ? `style="background-image:url('${u.image}');background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#3d1015;"` : ''}>
+              ${u.image ? '' : `<i class="ti ti-microphone-2" style="font-size:36px;color:rgba(255,255,255,0.35);"></i>`}
+            </div>
+          </div>
+          <div class="ucard-info">
+            <div class="ucard-title">${t(u.title_th, u.title_en)}</div>
+            ${metaBits ? `<div class="ucard-meta">${metaBits}</div>` : ''}
+            ${u.desc_th ? `<p class="ucard-desc">${t(u.desc_th, u.desc_en)}</p>` : ''}
+            ${nextBox}
+            ${mainBtn ? `<div class="ucard-main-row">${mainBtn}</div>` : ''}
+            ${(subBtns || hubBtn) ? `<div class="ucard-sub-row">${subBtns}${hubBtn}</div>` : ''}
+            ${appStrip}
           </div>
         </div>
       `;
@@ -1100,6 +1190,7 @@ function toggleThefireHub(forceOpen) {
       ? t('ซ่อนคอนเทนต์', 'Hide content')
       : t('ดูคอนเทนต์ดีเทลทั้งหมดเกี่ยวกับซีรีย์', 'View all content for this title');
   });
+  renderThefirePreview();
   if (thefireHubOpen) {
     requestAnimationFrame(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
@@ -1147,7 +1238,6 @@ function renderThefireHub() {
   wrap.innerHTML = `
     <div class="hub-head">
       <span class="hub-title">${t(hub.title_th, hub.title_en)}</span>
-      <span class="hub-sub">Content Hub</span>
     </div>
     <div class="hub-desc">${t(hub.desc_th, hub.desc_en)}</div>
     <div class="hub-tabs">${tabsHtml}</div>
@@ -1391,7 +1481,15 @@ function scrollToThefireHub() {
 }
 
 // ── Lightbox (คลิกรูปเพื่อดูขยาย — ใช้กับโปสเตอร์ / เรตติ้งและโฆษณา) ──
-function openLightbox(src, caption) {
+// LIGHTBOX — กดรูปเพื่อขยาย · ส่ง list + index เพื่อให้เลื่อนซ้าย/ขวาได้ (ปุ่ม, ←/→, ปัด)
+let lbList = [];
+let lbIndex = 0;
+
+function openLightbox(src, caption, list, index) {
+  const multi = Array.isArray(list) && list.length > 1;
+  lbList = multi ? list : [{ src, caption }];
+  lbIndex = multi ? (index || 0) : 0;
+
   let box = el('imgLightbox');
   if (!box) {
     box = document.createElement('div');
@@ -1399,16 +1497,39 @@ function openLightbox(src, caption) {
     box.className = 'img-lightbox';
     box.innerHTML = `
       <button class="img-lightbox-close" onclick="closeLightbox()" aria-label="Close"><i class="ti ti-x"></i></button>
+      <button class="img-lightbox-nav prev" onclick="lightboxGo(-1)" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
       <img id="imgLightboxImg" src="" alt="" />
+      <button class="img-lightbox-nav next" onclick="lightboxGo(1)" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
       <div class="img-lightbox-caption" id="imgLightboxCaption"></div>
     `;
     box.addEventListener('click', (e) => { if (e.target === box) closeLightbox(); });
+    let startX = 0;
+    box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) lightboxGo(dx < 0 ? 1 : -1);
+    });
     document.body.appendChild(box);
   }
-  el('imgLightboxImg').src = src;
-  el('imgLightboxCaption').textContent = caption || '';
+  renderLightbox();
   box.classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function renderLightbox() {
+  const box = el('imgLightbox');
+  const item = lbList[lbIndex];
+  if (!box || !item) return;
+  el('imgLightboxImg').src = item.src;
+  el('imgLightboxCaption').textContent =
+    (item.caption || '') + (lbList.length > 1 ? `  (${lbIndex + 1}/${lbList.length})` : '');
+  box.classList.toggle('single', lbList.length <= 1);
+}
+
+function lightboxGo(dir) {
+  if (lbList.length <= 1) return;
+  lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+  renderLightbox();
 }
 
 function closeLightbox() {
@@ -1419,5 +1540,579 @@ function closeLightbox() {
 }
 
 document.addEventListener('keydown', (e) => {
+  const box = el('imgLightbox');
+  if (!box || !box.classList.contains('open')) return;
   if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') lightboxGo(-1);
+  if (e.key === 'ArrowRight') lightboxGo(1);
 });
+
+// ════════════════════════════════════════════════════════════════
+// EVENT GALLERY — ภาพจากอีเว้นท์ (ใต้การ์ดในแนะนำ · ซ่อนเองถ้า event_gallery ว่าง)
+// ════════════════════════════════════════════════════════════════
+let evgIndex = 0;
+let evgView = 'home';
+
+function getEventGallery() {
+  return (SU.event_gallery || []).filter(ev => ev.photos && ev.photos.length);
+}
+
+function parseDmy(x) {
+  const m = String(x || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? new Date(+m[3], +m[2] - 1, +m[1]) : new Date(0);
+}
+
+// view: 'home' (3 งานล่าสุด) | 'all' (แยกตามปี) | 'album' (รูปในงาน)
+function renderEventGallery() {
+  const wrap = el('eventGalleryWrap');
+  if (!wrap) return;
+  const events = getEventGallery();
+  if (events.length === 0) { wrap.innerHTML = ''; wrap.hidden = true; return; }
+  wrap.hidden = false;
+
+  const sorted = events.map((e, i) => ({ e, i, d: parseDmy(e.date_th) })).sort((a, b) => b.d - a.d);
+  const card = ({ e, i }) => `
+    <button class="alb-card" onclick="evgSelect(${i})">
+      <span class="alb-cover"><img src="${e.cover || e.photos[0].src}" alt="" loading="lazy" onerror="this.style.display='none'" /></span>
+      <span class="alb-info"><b>${t(e.name_th, e.name_en)}</b>${t(e.date_th || '', e.date_en || '')}</span>
+    </button>`;
+  const head = btn => `
+    <div class="facts-head">
+      <div class="sec-line"></div>
+      <h3 class="sec-title">${t('ภาพ จาก JUST NAMNEUNG', 'Photo by JUST NAMNEUNG')}</h3>
+      ${btn || ''}
+    </div>`;
+  const back = `<button class="hub-switch-btn" onclick="evgShow('home')">← ${t('กลับ', 'Back')}</button>`;
+
+  if (evgView === 'home') {
+    const more = sorted.length > 3
+      ? `<button class="hub-switch-btn" onclick="evgShow('all')">${t('ดูทั้งหมด', 'View all')} →</button>` : '';
+    wrap.innerHTML = head(more) + `<div class="alb-grid">${sorted.slice(0, 3).map(card).join('')}</div>`;
+    return;
+  }
+
+  if (evgView === 'all') {
+    const years = [...new Set(sorted.map(x => x.d.getFullYear()))];
+    wrap.innerHTML = head(back) + years.map(y => `
+      <div class="hub-label">${t(y + 543, y)}</div>
+      <div class="alb-grid">${sorted.filter(x => x.d.getFullYear() === y).map(card).join('')}</div>`).join('');
+    return;
+  }
+
+  const ev = events[evgIndex] || events[0];
+  const meta = [
+    ev.date_th  ? ['ti-calendar-event', t(ev.date_th, ev.date_en)] : null,
+    ev.place_th ? ['ti-map-pin', t(ev.place_th, ev.place_en)] : null,
+    ['ti-photo', `${ev.photos.length} ${t('รูป', 'photos')}`],
+  ].filter(Boolean).map(([ic, tx]) => `<span><i class="ti ${ic}"></i> ${tx}</span>`).join('');
+  const tiles = ev.photos.map((p, i) => `
+    <button class="evg-tile" onclick="evgOpen(${i})" aria-label="${t('ขยายรูปที่ ', 'Enlarge photo ')}${i + 1}">
+      <img src="${p.src}" alt="${p.alt || ''}" loading="lazy" onerror="this.style.display='none'" />
+      <span class="evg-zoom"><i class="ti ti-zoom-in"></i></span>
+    </button>`).join('');
+
+  wrap.innerHTML = head(back) + `
+    <div class="alb-title">${t(ev.name_th, ev.name_en)}</div>
+    <div class="evg-meta">${meta}</div>
+    <div class="evg-strip-wrap">
+      <button class="evg-arrow l" onclick="evgSlide(-1)" aria-label="${t('เลื่อนไปซ้าย', 'Scroll left')}" disabled><i class="ti ti-chevron-left"></i></button>
+      <div class="evg-strip" id="evgStrip" onscroll="evgArrows()">${tiles}</div>
+      <button class="evg-arrow r" onclick="evgSlide(1)" aria-label="${t('เลื่อนไปขวา', 'Scroll right')}"><i class="ti ti-chevron-right"></i></button>
+    </div>`;
+  requestAnimationFrame(evgArrows);
+}
+
+function evgShow(view) { evgView = view; renderEventGallery(); }
+function evgSelect(i) { evgIndex = i; evgShow('album'); }
+
+function evgSlide(dir) {
+  const strip = el('evgStrip');
+  if (strip) strip.scrollBy({ left: dir * strip.clientWidth * 0.9, behavior: 'smooth' });
+}
+
+function evgArrows() {
+  const strip = el('evgStrip');
+  if (!strip) return;
+  const l = document.querySelector('.evg-arrow.l');
+  const r = document.querySelector('.evg-arrow.r');
+  if (l) l.disabled = strip.scrollLeft < 4;
+  if (r) r.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+}
+
+function evgOpen(i) {
+  const ev = getEventGallery()[evgIndex];
+  if (!ev) return;
+  const name = t(ev.name_th, ev.name_en);
+  const list = ev.photos.map(p => ({ src: p.src, caption: name + (p.alt ? ' · ' + p.alt : '') }));
+  openLightbox(list[i].src, list[i].caption, list, i);
+}
+
+window.addEventListener('resize', evgArrows);
+
+// ════════════════════════════════════════════════════════════════
+// SHOW HUB — ฮับรายการพิธีกร (แยกจากแนะนำ · เปิดจากปุ่มบนการ์ด · ข้อมูลใน SU.show_hub)
+// ════════════════════════════════════════════════════════════════
+const SHOW_HUB_PER_PAGE = 3;
+let showHubOpen = false;
+let showHubEp = 'all';
+let showHubTab = 'all';
+const showHubPage = { episodes: 1, highlights: 1, promo: 1, social: 1 };
+const showHubSections = [
+  { key: 'episodes',   th: 'รายการเต็ม',              en: 'Full Episodes' },
+  { key: 'highlights', th: 'Short Videos', en: 'Short Videos' },
+  { key: 'promo',      th: 'โปรโมท',                  en: 'Promo' },
+  { key: 'social',     th: 'รูปจากโซเชียลของรายการ',   en: 'Posts from the show' },
+];
+
+function showHubEnabled() { return !!(SU.show_hub && SU.show_hub.enabled); }
+
+// ดึงภาพปกจากลิงก์ YouTube อัตโนมัติ (ใช้เมื่อไม่ได้ใส่ image)
+function ytThumb(url) {
+  const m = (url || '').match(/(?:youtu\.be\/|[?&]v=|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/);
+  return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : '';
+}
+
+function showHubEps() {
+  const hub = SU.show_hub || {};
+  const set = new Set();
+  showHubSections.forEach(s => (hub[s.key] || []).forEach(it => { if (it.ep !== undefined && it.ep !== null && it.ep !== '') set.add(Number(it.ep)); }));
+  return [...set].sort((a, b) => b - a);
+}
+
+function showHubItems(key) {
+  const hub = SU.show_hub || {};
+  return (hub[key] || [])
+    .filter(it => showHubEp === 'all' || String(it.ep) === showHubEp)
+    .slice()
+    .sort((a, b) => (Number(b.ep) || 0) - (Number(a.ep) || 0));
+}
+
+function showHubCardHtml(key, it, lastEp) {
+  const title = epCardTitle({ ...it, show_name: (SU.show_hub && SU.show_hub.title_th) ? (SU.show_hub.short_name || 'On Pop') : 'On Pop' }) || 'TBC';
+  const url = it.url || '';
+  const isVideo = key !== 'social';
+  const img = it.image || ytThumb(url);
+  const imgInner = img
+    ? `<img src="${img}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />`
+    : `<i class="ti ${isVideo ? 'ti-player-play' : 'ti-photo'}" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;color:var(--red);opacity:0.3;"></i>`;
+  const play = isVideo && url
+    ? `<div class="work-play"><div class="work-play-btn" style="width:32px;height:32px;"><i class="ti ti-player-play" style="font-size:13px;"></i></div></div>`
+    : '';
+  const tagL = (it.ep !== undefined && it.ep !== null && it.ep !== '') ? `<span class="sh-tag">EP.${it.ep}</span>` : '';
+  let tagR = '';
+  if (key === 'episodes' && it.ep && Number(it.ep) === lastEp) tagR = `<span class="sh-tag sh-tag-r">${t('ล่าสุด', 'Latest')}</span>`;
+  if (key === 'social' && it.platform) tagR = `<span class="sh-tag sh-tag-r">${it.platform} <i class="ti ti-external-link"></i></span>`;
+  const thumb = `<div class="hub-thumb ${key === 'social' ? 'sh-sq' : ''}">${imgInner}${play}${tagL}${tagR}</div>`;
+  const linked = url ? `<a class="hub-thumb-link" href="${url}" target="_blank" rel="noopener">${thumb}</a>` : thumb;
+  const sub = it.date_th ? `<div class="sh-card-sub">${t(it.date_th, it.date_en)}</div>` : '';
+  return `
+    <div class="hub-card">
+      ${linked}
+      <div class="hub-card-info"><div class="hub-card-title">${title}</div>${sub}</div>
+    </div>`;
+}
+
+function showHubSectionHtml(sec, lastEp) {
+  if (showHubTab !== 'all' && showHubTab !== sec.key) return '';
+  const items = showHubItems(sec.key);
+  if (items.length === 0) return '';
+
+  const totalPages = Math.ceil(items.length / SHOW_HUB_PER_PAGE);
+  if (showHubPage[sec.key] > totalPages) showHubPage[sec.key] = 1;
+  const page = showHubPage[sec.key];
+  const start = (page - 1) * SHOW_HUB_PER_PAGE;
+  const paged = items.slice(start, start + SHOW_HUB_PER_PAGE);
+  const fillers = Array.from({ length: SHOW_HUB_PER_PAGE - paged.length }, () => `<div class="hub-card" style="visibility:hidden;"></div>`).join('');
+
+  const pagination = totalPages > 1 ? `
+    <div class="hub-pagination">
+      <span class="page-info">${start + 1}–${Math.min(start + SHOW_HUB_PER_PAGE, items.length)} ${t('จาก', 'of')} ${items.length}</span>
+      <div class="page-controls">
+        <div class="page-dots">${renderPageDots(page, totalPages, i => `goShowHubPage('${sec.key}', ${i})`)}</div>
+        <button class="page-btn" onclick="goShowHubPage('${sec.key}', ${page - 1})" ${page === 1 ? 'disabled' : ''}>‹</button>
+        <button class="page-btn" onclick="goShowHubPage('${sec.key}', ${page + 1})" ${page === totalPages ? 'disabled' : ''}>›</button>
+      </div>
+    </div>` : '';
+
+  return `
+    <div class="hub-label">${t(sec.th, sec.en)}</div>
+    <div class="hub-grid3">${paged.map(it => showHubCardHtml(sec.key, it, lastEp)).join('')}${fillers}</div>
+    ${pagination}`;
+}
+
+function renderShowHub() {
+  const wrap = el('showHubWrap');
+  if (!wrap) return;
+  if (!showHubEnabled()) { wrap.innerHTML = ''; wrap.hidden = true; renderOnpopPreview(); return; }
+  wrap.hidden = !showHubOpen;
+
+  const hub = SU.show_hub;
+  const eps = showHubEps();
+  const lastEp = Math.max(0, ...(hub.episodes || []).map(it => Number(it.ep) || 0));
+  const avail = showHubSections.filter(s => (hub[s.key] || []).length > 0);
+  if (showHubTab !== 'all' && !avail.some(s => s.key === showHubTab)) showHubTab = 'all';
+  if (showHubEp !== 'all' && !eps.includes(Number(showHubEp))) showHubEp = 'all';
+
+  const annAlt = hub.announce && hub.announce.image ? (t(hub.announce.caption_th, hub.announce.caption_en) || '') : '';
+  const announce = hub.announce && hub.announce.image ? `
+    <figure class="sh-feat-fig">
+      <div class="sh-ann-bar">
+        ${showAnnounceOpen ? '' : `<button class="sh-ann-thumb" onclick="toggleShowAnnounce()" aria-label="${t('ดูรูปประกาศเต็ม', 'View full announcement')}">
+          <img src="${hub.announce.image}" alt="${annAlt}" onerror="this.style.display='none'" />
+        </button>`}
+        <div class="sh-ann-text">
+          <b>${t('ภาพประกาศพิธีกร', 'Host announcement')}</b>
+          ${hub.announce.caption_th ? `<small>${t(hub.announce.caption_th, hub.announce.caption_en)}</small>` : ''}
+        </div>
+        <button class="sh-ann-toggle" onclick="toggleShowAnnounce()">${showAnnounceOpen ? t('ซ่อนรูป', 'Hide image') : t('ดูรูปเต็ม', 'View image')}</button>
+      </div>
+      ${showAnnounceOpen ? `<button class="sh-feat" onclick="openShowAnnounce()" aria-label="${t('ขยายภาพประกาศ', 'Enlarge announcement')}">
+        <img src="${hub.announce.image}" alt="${annAlt}" onerror="this.style.display='none'" />
+        <span class="sh-feat-zoom"><i class="ti ti-zoom-in"></i></span>
+      </button>` : ''}
+    </figure>` : '';
+
+  const watch = (hub.watch || []).filter(w => w.url).map(w => `
+    <a class="sh-watch" href="${w.url}" target="_blank" rel="noopener">
+      <span class="sh-watch-ico"><i class="ti ${w.icon || 'ti-device-tv'}"></i></span>
+      <span><b>${w.name}</b>${w.sub_th ? `<small>${t(w.sub_th, w.sub_en)}</small>` : ''}</span>
+    </a>`).join('');
+
+  const epChips = eps.length > 1 ? `
+    <div class="sh-label-sm">${t('เลือกตอน', 'Choose episode')}</div>
+    <div class="hub-tabs sh-scroll">
+      <button class="hub-tab ${showHubEp === 'all' ? 'active' : ''}" onclick="showHubSetEp('all')">${t('ทุกตอน', 'All episodes')}</button>
+      ${eps.map(e => `<button class="hub-tab ${showHubEp === String(e) ? 'active' : ''}" onclick="showHubSetEp('${e}')">EP.${e}</button>`).join('')}
+    </div>` : '';
+
+  const tabs = avail.length > 1 ? `
+    <div class="hub-tabs sh-scroll">
+      <button class="hub-tab ${showHubTab === 'all' ? 'active' : ''}" onclick="showHubSetTab('all')">${t('ทั้งหมด', 'All')}</button>
+      ${avail.map(s => `<button class="hub-tab ${showHubTab === s.key ? 'active' : ''}" onclick="showHubSetTab('${s.key}')">${t(s.th, s.en)}</button>`).join('')}
+    </div>` : '';
+
+  wrap.innerHTML = `
+    <div class="sh-top">
+      <div>
+        <div class="hub-head">
+          <span class="hub-title">${t(hub.title_th, hub.title_en)}</span>
+        </div>
+        <div class="hub-desc">${t(hub.desc_th, hub.desc_en)}</div>
+      </div>
+      <button class="sh-close" onclick="closeShowHub()">${t('ซ่อน', 'Hide')}</button>
+    </div>
+    ${announce}
+    ${watch ? `<div class="sh-watch-row">${watch}</div>` : ''}
+    ${epChips}
+    ${tabs}
+    ${showHubSections.map(s => showHubSectionHtml(s, lastEp)).join('')}`;
+  renderOnpopPreview();
+}
+
+function showHubSetEp(k) {
+  showHubEp = k;
+  Object.keys(showHubPage).forEach(x => { showHubPage[x] = 1; });
+  renderShowHub();
+}
+function showHubSetTab(k) { showHubTab = k; renderShowHub(); }
+function goShowHubPage(key, page) { showHubPage[key] = page; renderShowHub(); }
+
+let showHubFrom = 'upcoming';
+let showAnnounceOpen = false;
+function toggleShowAnnounce() { showAnnounceOpen = !showAnnounceOpen; renderShowHub(); }
+function openShowHub(from) {
+  if (!showHubEnabled()) return;
+  const wrap = el('showHubWrap');
+  if (!wrap) return;
+  showHubFrom = from || 'upcoming';
+  showHubOpen = true;
+  renderShowHub();
+  requestAnimationFrame(() => wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+}
+
+function closeShowHub() {
+  showHubOpen = false;
+  renderShowHub();
+  const sec = el(showHubFrom === 'works' ? 'varietyHubWrap' : showHubFrom === 'preview' ? 'onpopPreview' : 'upcoming');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function openShowAnnounce() {
+  const a = SU.show_hub && SU.show_hub.announce;
+  if (a && a.image) openLightbox(a.image, t(a.caption_th, a.caption_en));
+}
+
+// ════════════════════════════════════════════════════════════════
+// SCHEDULE — ตารางงานรายเดือน (ข้อมูลใน SU.schedule)
+// ════════════════════════════════════════════════════════════════
+let schMonth = null;   // "2026-12"
+let schPick = null;    // งานที่กดดูรายละเอียด
+let schList = [];
+
+const pad2 = n => String(n).padStart(2, '0');
+const isoDate = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+const fmtDate = (d, opt) => d.toLocaleDateString(lang === 'th' ? 'th-TH' : 'en-GB', opt);
+
+function weeklyItem(w, date) {
+  const iso = isoDate(date);
+  const hub = SU.show_hub || {};
+  // ถ้ามีตอนนี้ใน show_hub.episodes (วันตรงกัน) ใช้เลขตอน แขก และลิงก์ของตอนนั้น
+  const ep = w.title === hub.short_name
+    ? (hub.episodes || []).find(e => isoDate(parseDmy(e.date_th)) === iso) : null;
+  const g = (w.guests || {})[iso] || (ep ? { th: ep.guest_th, en: ep.guest_en } : null);
+  return {
+    date: iso,
+    title: ep ? `${w.title} EP.${ep.ep}` : w.title,
+    time: w.time,
+    guest: g ? t(g.th, g.en || g.th) : '',
+    watch_url: (ep && ep.url) || w.watch_url,
+    weekly: true,
+  };
+}
+
+function scheduleItems(month) {
+  const sc = SU.schedule || {};
+  const first = fromIso(month + '-01');
+  const out = [];
+  (sc.weekly || []).forEach(w => {
+    for (let d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) {
+      const iso = isoDate(d);
+      if (d.getDay() === w.weekday && iso >= w.from && !(w.skip || []).includes(iso)) out.push(weeklyItem(w, d));
+    }
+  });
+  (sc.events || []).filter(e => e.date.startsWith(month)).forEach(e => out.push({ ...e, title: t(e.title_th, e.title_en || e.title_th) }));
+  return out.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// กล่อง "ตอนถัดไป" บนการ์ด On Pop
+function nextEpisodeText() {
+  const w = ((SU.schedule || {}).weekly || [])[0];
+  if (!w) return '';
+  const d = new Date();
+  for (let i = 0; i < 60; i++, d.setDate(d.getDate() + 1)) {
+    const iso = isoDate(d);
+    if (d.getDay() !== w.weekday || iso < w.from || (w.skip || []).includes(iso)) continue;
+    const it = weeklyItem(w, d);
+    const when = fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short' });
+    return `${t('ตอนถัดไป', 'Next episode')}: <b>${when}</b>${it.time ? ' · ' + it.time : ''}<br>${t('แขกรับเชิญ', 'Guest')}: ${it.guest || t('รอประกาศ', 'TBA')}`;
+  }
+  return '';
+}
+
+function scheduleMonths() {
+  const sc = SU.schedule;
+  const now = isoDate(new Date()).slice(0, 7);
+  const all = [now,
+    ...(sc.weekly || []).map(w => w.from.slice(0, 7)),
+    ...(sc.events || []).map(e => e.date.slice(0, 7)),
+    ...Object.keys(sc.posts || {})].sort();
+  const nextM = fromIso(now + '-01'); nextM.setMonth(nextM.getMonth() + 1);
+  const last = [all[all.length - 1], isoDate(nextM).slice(0, 7)].sort()[1];
+  const list = [];
+  for (let d = fromIso(all[0] + '-01'); isoDate(d).slice(0, 7) <= last; d.setMonth(d.getMonth() + 1)) list.push(isoDate(d).slice(0, 7));
+  return list;
+}
+
+const SCH_TYPES = {
+  'รายการ':     ['Show',        'show'],
+  'ไลฟ์':        ['Live',        'live'],
+  'ออกอีเว้นท์':  ['Event',       'event'],
+  'แฟนมีต':      ['Fan Meeting', 'fanmeet'],
+  'วันเกิด':      ['Birthday',    'birthday'],
+  'ถ่ายงาน':     ['Shoot',       'shoot'],
+  'สเปเชียล':    ['Special',     'special'],
+  'งานปิด':      ['Private',     'private'],
+};
+function schTypeHtml(type) {
+  const x = SCH_TYPES[type];
+  return x ? `<span class="sch-type ${x[1]}">${t(type, x[0])}</span>` : '';
+}
+
+function renderSchedule() {
+  const wrap = el('schedule');
+  if (!wrap || !SU.schedule) return;
+  const sc = SU.schedule;
+  const months = scheduleMonths();
+  if (!schMonth) schMonth = isoDate(new Date()).slice(0, 7);
+  const idx = months.indexOf(schMonth);
+  const today = isoDate(new Date());
+  schList = scheduleItems(schMonth);
+
+  const head = `
+    <div class="facts-head">
+      <div class="sec-line"></div>
+      <h3 class="sec-title">${t('ตารางงาน', 'Schedule')}</h3>
+    </div>
+    <div class="sch-updated">${t('อัปเดตล่าสุด', 'Last updated')} ${fmtDate(fromIso(sc.updated), { day: 'numeric', month: 'short', year: 'numeric' })}</div>`;
+
+  if (schPick !== null && schList[schPick]) {
+    wrap.innerHTML = head + scheduleDetailHtml(schList[schPick], today);
+    return;
+  }
+
+  const monthDate = fromIso(schMonth + '-01');
+  const post = (sc.posts || {})[schMonth];
+  const agency = SU.booking && SU.booking.agency_x && SU.booking.agency_x.url;
+  const agencyX = agency || 'https://x.com/incent2015';
+  const postLabel = post
+    ? t('ประกาศตารางงาน ', 'Official schedule: ') + fmtDate(monthDate, { month: 'short' })
+    : t('ติดตามประกาศจากค่าย', 'Agency announcements');
+
+  const rows = schList.map((it, i) => {
+    const d = fromIso(it.date);
+    const past = it.date < today;
+    const sub = [it.guest ? `${t('แขก', 'Guest')}: ${it.guest}` : '', it.time || '', it.weekly ? '' : t(it.place_th || '', it.place_en || it.place_th || '')]
+      .filter(Boolean).join(' · ') || fmtDate(d, { weekday: 'long' });
+    return `
+      <button class="sch-row ${past ? 'is-past' : ''}" onclick="schOpen(${i})">
+        <span class="sch-date"><b>${d.getDate()}</b>${fmtDate(d, { month: 'short' })}</span>
+        <span class="sch-main">${schTypeHtml(it.type)}<b>${it.title}</b><small>${sub}</small></span>
+        ${past ? `<span class="sch-done">${t('จบแล้ว', 'Ended')}</span>` : ''}
+        <i class="ti ti-chevron-right"></i>
+      </button>`;
+  }).join('');
+
+  wrap.innerHTML = head + `
+    <a class="sch-post" href="${post || agencyX}" target="_blank" rel="noopener">${postLabel} (X) ↗</a>
+    <div class="sch-month">
+      <button onclick="schGo(-1)" aria-label="${t('เดือนก่อนหน้า', 'Previous month')}" ${idx <= 0 ? 'disabled' : ''}>‹</button>
+      <b>${fmtDate(monthDate, { month: 'long', year: 'numeric' })}</b>
+      <button onclick="schGo(1)" aria-label="${t('เดือนถัดไป', 'Next month')}" ${idx >= months.length - 1 ? 'disabled' : ''}>›</button>
+    </div>
+    <div class="sch-list">${rows || `<div class="upcoming-empty">${t('รอค่ายประกาศตารางงาน', 'Waiting for the agency announcement')}</div>`}</div>`;
+}
+
+function scheduleDetailHtml(it, today) {
+  const past = it.date < today;
+  const album = getEventGallery().findIndex(e => it.album && e.id === it.album);
+  const blocks = [
+    it.time ? [t('เวลา', 'Time'), it.time] : null,
+    it.weekly ? [t('แขกรับเชิญ', 'Guest'), it.guest || t('รอประกาศ', 'TBA')] : null,
+    it.place_th ? [t('สถานที่', 'Venue'), t(it.place_th, it.place_en || it.place_th)] : null,
+    it.meetup_th ? [t('รวมพล', 'Meet-up'), t(it.meetup_th, it.meetup_en || it.meetup_th)] : null,
+    it.note_th ? [t('รายละเอียดการติดตาม', 'Details'), t(it.note_th, it.note_en || it.note_th)] : null,
+  ].filter(Boolean).map(([k, v]) => `<div class="sch-block"><b>${k}</b><div>${v}</div></div>`).join('');
+
+  return `
+    <button class="sch-back" onclick="schClose()">← ${t('กลับ', 'Back')}</button>
+    <div class="sch-when">${fmtDate(fromIso(it.date), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+    <div class="alb-title">${it.title}</div>
+    ${blocks}
+    ${it.tags ? `<div class="soc-tags">${it.tags.map(x => `<a class="soc-tag" href="https://x.com/search?q=${encodeURIComponent(x)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>` : ''}
+    <div class="sch-actions">
+      ${it.watch_url ? `<a class="ucard-btn" href="${it.watch_url}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i> ${past ? t('ดูย้อนหลัง', 'Watch replay') : t('ลิงก์ดูงานนี้', 'Watch')}</a>` : ''}
+      ${album >= 0 ? `<button class="ucard-btn-hub" onclick="schAlbum(${album})"><i class="ti ti-photo"></i> ${t('ดูภาพจากงานนี้', 'See photos')}</button>` : ''}
+    </div>`;
+}
+
+function schGo(dir) {
+  const months = scheduleMonths();
+  const next = months[months.indexOf(schMonth) + dir];
+  if (next) { schMonth = next; schPick = null; renderSchedule(); }
+}
+function schOpen(i) { schPick = i; renderSchedule(); }
+function schClose() { schPick = null; renderSchedule(); }
+function schAlbum(i) {
+  evgSelect(i);
+  el('eventGalleryWrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ปุ่มลัดไป On Pop / โซ่รักอัคนี
+function renderShortcuts() {
+  const wrap = el('shortcutRow');
+  if (!wrap) return;
+  const fire = SU.thefire_hub;
+  wrap.innerHTML = `
+    ${showHubEnabled() ? `<button class="shortcut main" onclick="openShowHub()"><b>On Pop →</b><small>${t('ทุกตอน และ Short Videos', 'Episodes and short videos')}</small></button>` : ''}
+    ${fire ? `<button class="shortcut" onclick="toggleThefireHub(true)"><b>${t('โซ่รักอัคนี', 'The Fire')} →</b><small>${t('OST โปสเตอร์ คอนเทนต์', 'OST, posters, content')}</small></button>` : ''}`;
+}
+// ════════════════════════════════════════════════════════════════
+// ตัวอย่าง On Pop / โซ่รักอัคนี (อยู่ใต้ส่วน "รายการ" ในหมวดผลงาน)
+// ════════════════════════════════════════════════════════════════
+function renderOnpopPreview() {
+  const wrap = el('onpopPreview');
+  if (!wrap) return;
+  const eps = showHubEnabled() ? (SU.show_hub.episodes || []) : [];
+  if (eps.length === 0 || showHubOpen) { wrap.hidden = true; return; }
+  const sorted = eps.slice().sort((a, b) => (Number(b.ep) || 0) - (Number(a.ep) || 0));
+  const lastEp = Math.max(...eps.map(e => Number(e.ep) || 0));
+  el('onpopPreviewDesc').textContent = t('รายการที่น้ำหนึ่งเป็นพิธีกร ดูตอนเต็ม คลิปสั้น และโปรโมท', 'The show hosted by Namneung — full episodes, short videos and promos');
+  el('onpopPreviewGrid').innerHTML = sorted.slice(0, 3).map(it => showHubCardHtml('episodes', it, lastEp)).join('');
+  const opLink = `<a href="javascript:void(0)" onclick="openShowHub('preview')">${t('ดูตอนทั้งหมด', 'View all episodes')} →</a>`;
+  el('onpopPreviewLink').innerHTML = opLink;
+  el('onpopPreviewBtn').innerHTML = opLink;
+  wrap.hidden = false;
+  initFadeIn();
+}
+
+function renderThefirePreview() {
+  const wrap = el('thefirePreview');
+  if (!wrap) return;
+  const hub = SU.thefire_hub;
+  const items = hub ? (hub.ost || []).concat(hub.content || []).slice(0, 3) : [];
+  if (items.length === 0) { wrap.hidden = true; return; }
+  el('thefirePreviewDesc').textContent = t('ซีรีย์ที่น้ำหนึ่งแสดง ดู OST โปสเตอร์ และคอนเทนต์ต่างๆ ของเรื่อง', 'The series Namneung stars in — OST, posters and more content');
+  const grid = el('thefirePreviewGrid');
+  grid.hidden = thefireHubOpen;
+  grid.innerHTML = items.map(hubCardHtml).join('');
+  const fireLink = thefireHubOpen
+    ? `<a href="javascript:void(0)" onclick="toggleThefireHub(false)">${t('ซ่อนคอนเทนต์', 'Hide content')} ↑</a>`
+    : `<a href="javascript:void(0)" onclick="toggleThefireHub(true)">${t('ดูคอนเทนต์ทั้งหมดของซีรีย์', 'View all content')} →</a>`;
+  el('thefirePreviewLink').innerHTML = fireLink;
+  el('thefirePreviewBtn').innerHTML = fireLink;
+  wrap.hidden = false;
+  initFadeIn();
+}
+
+// ════════════════════════════════════════════════════════════════
+// สไลด์รูปในการ์ดงาน (event ที่ใส่ images: [รูป1, รูป2, ...])
+// ════════════════════════════════════════════════════════════════
+function ucardSliderHtml(imgs, label) {
+  const alt = String(label || '').replace(/"/g, '&quot;');
+  return `
+    <div class="ucard-slider" data-i="0" data-n="${imgs.length}">
+      <div class="ucard-slides">
+        ${imgs.map((src, i) => `<div class="ucard-slide" role="img" aria-label="${alt} (${i + 1}/${imgs.length})" style="background-image:url('${src}')"></div>`).join('')}
+      </div>
+      <button class="ucard-sl-btn prev" onclick="ucardSlide(this, -1)" aria-label="${t('รูปก่อนหน้า', 'Previous image')}"><i class="ti ti-chevron-left"></i></button>
+      <button class="ucard-sl-btn next" onclick="ucardSlide(this, 1)" aria-label="${t('รูปถัดไป', 'Next image')}"><i class="ti ti-chevron-right"></i></button>
+      <span class="ucard-sl-count">1 / ${imgs.length}</span>
+      <div class="ucard-sl-dots">
+        ${imgs.map((_, i) => `<button class="${i === 0 ? 'on' : ''}" onclick="ucardSlideTo(this, ${i})" aria-label="${t('รูปที่', 'Image')} ${i + 1}"></button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function ucardSlideTo(btn, i) {
+  const box = btn.closest('.ucard-slider');
+  if (!box) return;
+  const n = Number(box.dataset.n) || 1;
+  const k = (i + n) % n;
+  box.dataset.i = k;
+  box.querySelector('.ucard-slides').style.transform = `translateX(-${k * 100}%)`;
+  box.querySelector('.ucard-sl-count').textContent = `${k + 1} / ${n}`;
+  box.querySelectorAll('.ucard-sl-dots button').forEach((d, j) => d.classList.toggle('on', j === k));
+}
+
+function ucardSlide(btn, dir) {
+  const box = btn.closest('.ucard-slider');
+  if (box) ucardSlideTo(btn, (Number(box.dataset.i) || 0) + dir);
+}
+
+// ปัดนิ้วซ้าย/ขวาบนสไลด์
+(function () {
+  let sx = null, sy = null;
+  document.addEventListener('touchstart', (e) => {
+    if (!e.target.closest || !e.target.closest('.ucard-slider')) { sx = null; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const box = e.target.closest && e.target.closest('.ucard-slider');
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (!box || Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    ucardSlide(box.querySelector('.ucard-sl-btn'), dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();

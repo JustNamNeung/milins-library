@@ -18,6 +18,7 @@
     <div class="nav-center">
       <a href="#highlight" data-th="ไฮไลท์"    data-en="Highlight" class="nav-link i18n">ไฮไลท์</a>
       <a href="#upcoming" data-th="แนะนำ"  data-en="Recommended"  class="nav-link i18n">แนะนำ</a>
+      <a href="#schedule" data-th="ตารางงาน"  data-en="Schedule" class="nav-link i18n">ตารางงาน</a>
       <a href="#about"    data-th="ประวัติ"   data-en="About"    class="nav-link i18n">ประวัติ</a>
       <a href="#social"   data-th="โซเชียล"   data-en="Social"   class="nav-link i18n">โซเชียล</a>
       <a href="#works"    data-th="ผลงาน"    data-en="Works"    class="nav-link i18n">ผลงาน</a>
@@ -34,6 +35,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#highlight" class="i18n" data-th="ไฮไลท์"     data-en="Highlight"  onclick="toggleMenu()">ไฮไลท์</a>
     <a href="#upcoming" class="i18n" data-th="แนะนำ"   data-en="Recommended"   onclick="toggleMenu()">แนะนำ</a>
+    <a href="#schedule" class="i18n" data-th="ตารางงาน"  data-en="Schedule"  onclick="toggleMenu()">ตารางงาน</a>
     <a href="#about"    class="i18n" data-th="ประวัติ"    data-en="About"      onclick="toggleMenu()">ประวัติ</a>
     <a href="#social"   class="i18n" data-th="โซเชียล"    data-en="Social"     onclick="toggleMenu()">โซเชียล</a>
     <a href="#works"    class="i18n" data-th="ผลงาน"     data-en="Works"      onclick="toggleMenu()">ผลงาน</a>
@@ -84,6 +86,12 @@
         <div id="upcomingGrid"></div>
       </div>
       <div class="upcoming-nav" id="upcomingNav"></div>
+
+      <!-- ตารางงาน + ปุ่มลัดไป On Pop / โซ่รักอัคนี (ข้อมูลใน data.js > schedule) -->
+      <div class="sch-wrap" id="schedule"></div>
+
+      <!-- ภาพจากอีเว้นท์: ซ่อนเองจนกว่าจะมีข้อมูลใน data.js -->
+      <div class="evg-wrap" id="eventGalleryWrap" hidden></div>
     </div>
   </section>
 
@@ -121,10 +129,36 @@
       <div class="thefire-hub-divider"></div>
       <div id="varietyHubWrap"></div>
 
+      <!-- ตัวอย่าง On Pop (3 ตอนล่าสุด) → กด "ดูตอนทั้งหมด" เปิดฮับด้านล่าง -->
+      <div class="pv-block" id="onpopPreview" hidden>
+        <div class="facts-head">
+          <div class="sec-line"></div>
+          <h3 class="sec-title">On Pop</h3>
+          <span class="pv-link-top" id="onpopPreviewLink"></span>
+        </div>
+        <p class="pv-desc" id="onpopPreviewDesc"></p>
+        <div class="hub-grid3" id="onpopPreviewGrid"></div>
+        <div class="pv-link-btn" id="onpopPreviewBtn"></div>
+      </div>
+      <!-- ฮับรายการพิธีกร (On Pop): ซ่อนจนกดปุ่ม "ไปที่ฮับ" -->
+      <div class="sh-hub" id="showHubWrap" hidden></div>
+
+      <!-- ตัวอย่างโซ่รักอัคนี (3 รายการแรก) → กด "ดูคอนเทนต์ทั้งหมด" เปิดฮับด้านล่าง -->
+      <div class="pv-block" id="thefirePreview" hidden>
+        <div class="facts-head">
+          <div class="sec-line"></div>
+          <h3 class="sec-title i18n" data-th="โซ่รักอัคนี" data-en="The Fire">โซ่รักอัคนี</h3>
+          <span class="pv-link-top" id="thefirePreviewLink"></span>
+        </div>
+        <p class="pv-desc" id="thefirePreviewDesc"></p>
+        <div class="hub-grid3" id="thefirePreviewGrid"></div>
+        <div class="pv-link-btn" id="thefirePreviewBtn"></div>
+      </div>
       <div class="thefire-hub-wrap" id="thefireHubWrap">
         <div class="thefire-hub-divider"></div>
         <div class="thefire-hub" id="thefireHub"></div>
       </div>
+
     </div>
   </section>
 
@@ -167,7 +201,6 @@
       <div id="bnk48Content"></div>
     </div>
   </section>
-
 
   <section class="section section-alt" id="contact">
     <div class="container">

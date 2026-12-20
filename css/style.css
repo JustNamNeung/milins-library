@@ -1176,3 +1176,261 @@ img { max-width: 100%; display: block; }
 .ucard-event-rows { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
 .ucard-event-row { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--gray-600); line-height: 1.5; }
 .ucard-event-row i { font-size: 15px; color: var(--red); margin-top: 2px; flex-shrink: 0; }
+
+/* ── LIGHTBOX ARROWS (แสดงเมื่อมีมากกว่า 1 รูป) ───────────── */
+.img-lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 20px; transition: background .15s;
+}
+.img-lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+.img-lightbox-nav.prev { left: 16px; }
+.img-lightbox-nav.next { right: 16px; }
+.img-lightbox.single .img-lightbox-nav { display: none; }
+@media (max-width: 600px) {
+  .img-lightbox-nav { width: 36px; height: 36px; font-size: 16px; }
+  .img-lightbox-nav.prev { left: 8px; }
+  .img-lightbox-nav.next { right: 8px; }
+}
+
+/* ── EVENT GALLERY (ภาพจากอีเว้นท์) ───────────────────────── */
+.evg-wrap { margin-top: 44px; }
+.evg-wrap[hidden] { display: none; }
+.evg-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--gray-600); margin-bottom: 12px; }
+.evg-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.evg-meta i { color: var(--red); font-size: 15px; }
+.evg-strip-wrap { position: relative; }
+.evg-strip {
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; scroll-behavior: smooth;
+}
+.evg-strip::-webkit-scrollbar { display: none; }
+.evg-tile {
+  flex: 0 0 calc((100% - 16px) / 3); aspect-ratio: 4 / 5; scroll-snap-align: start;
+  position: relative; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--red-l);
+}
+.evg-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .15s; }
+.evg-tile:hover img { opacity: 0.88; }
+.evg-zoom {
+  position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px;
+}
+.evg-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 18px;
+  border: 1px solid var(--gray-200); background: white; color: var(--gray-800);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+}
+.evg-arrow:disabled { opacity: 0; pointer-events: none; }
+.evg-arrow.l { left: -8px; }
+.evg-arrow.r { right: -8px; }
+@media (max-width: 600px) {
+  .evg-tile { flex-basis: calc((100% - 8px) / 2); }
+  .evg-arrow.l { left: 2px; }
+  .evg-arrow.r { right: 2px; }
+}
+
+/* ── SHOW HUB (ฮับรายการพิธีกร) ────────────────────────────── */
+.sh-hub {
+  margin-top: 36px; padding: 18px 18px 22px; background: white;
+  border: 1px solid var(--red-m); border-radius: var(--radius);
+  scroll-margin-top: 16px; animation: hubFadeIn 0.35s ease;
+}
+.sh-hub[hidden] { display: none; }
+.sh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
+.sh-close {
+  flex: none; font-family: inherit; font-size: 12px; padding: 5px 14px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--gray-200); background: white; color: var(--gray-600); transition: all 0.2s;
+}
+.sh-close:hover { border-color: var(--red); color: var(--red); }
+.sh-feat-fig { margin: 4px 0 18px; }
+.sh-feat {
+  position: relative; display: block; width: 100%; padding: 0; overflow: hidden; cursor: zoom-in;
+  border: 1px solid var(--gray-200); border-radius: var(--radius); background: var(--gray-50);
+}
+.sh-feat img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.sh-feat-zoom {
+  position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.sh-feat-cap { font-size: 12px; color: var(--gray-400); margin-top: 6px; }
+.sh-watch-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.sh-watch {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-width: 0;
+  border: 1px solid var(--red-m); border-radius: var(--radius); background: var(--red-l);
+  color: var(--gray-800); text-decoration: none; transition: border-color 0.2s;
+}
+.sh-watch:hover { border-color: var(--red); }
+.sh-watch-ico {
+  width: 38px; height: 38px; border-radius: 9px; flex: none; background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 19px;
+}
+.sh-watch b { display: block; font-size: 14px; font-weight: 500; }
+.sh-watch small { font-size: 12px; color: var(--gray-600); }
+.sh-label-sm { font-size: 11px; color: var(--gray-400); margin: 0 0 6px; }
+.sh-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.sh-scroll::-webkit-scrollbar { display: none; }
+.sh-scroll .hub-tab { flex: none; }
+.hub-thumb.sh-sq { aspect-ratio: 4 / 3; }
+.sh-tag {
+  position: absolute; top: 6px; left: 6px; z-index: 1; font-size: 10px; padding: 1px 8px; border-radius: 99px;
+  background: white; color: var(--red); border: 1px solid var(--red-m);
+}
+.sh-tag-r { left: auto; right: 6px; background: var(--red); color: white; border-color: var(--red); display: inline-flex; align-items: center; gap: 3px; }
+.sh-card-sub { font-size: 10.5px; color: var(--gray-400); margin-top: 2px; }
+.ucard-btn-hub {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; cursor: pointer;
+  border: 1px solid var(--red-m); background: var(--red-l); color: var(--red);
+  border-radius: 99px; font-size: 13px; font-weight: 500; font-family: inherit; transition: background 0.15s;
+}
+.ucard-btn-hub:hover { background: var(--red-m); }
+@media (prefers-reduced-motion: reduce) { .sh-hub { animation: none; } .evg-strip { scroll-behavior: auto; } }
+
+/* ── On Pop: ลิงก์ไปฮับ / การ์ดตอน / แถบโหลดแอป ───────────────────── */
+.variety-hublink { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 16px; font-size:14px; color:var(--gray-600, #555); }
+.variety-hublink i { color:var(--red); }
+.variety-hublink button { background:none; border:0; padding:0; font:inherit; color:var(--red); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.variety-card-btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.variety-card-btns .ucard-btn, .variety-card-btns .ucard-btn-outline { padding:6px 12px; font-size:12.5px; }
+.ucard-next { margin:10px 0 2px; padding:9px 11px; border-radius:10px; border-left:3px solid var(--red); background:rgba(181,23,58,0.07); font-size:13px; line-height:1.6; }
+.ucard-next i { color:var(--red); margin-right:2px; }
+.ucard-app { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:12px; padding:9px 12px; border:1px dashed var(--red); border-radius:10px; background:rgba(181,23,58,0.06); font-size:12.5px; }
+.ucard-app b { font-weight:600; }
+.ucard-app i { color:var(--red); }
+.ucard-app a { color:var(--red); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+
+/* ── SCHEDULE ─────────────────────────────────────────────── */
+.sch-wrap { margin-top: 44px; scroll-margin-top: 16px; }
+.sch-updated { font-size: 12px; color: var(--gray-600); margin: -8px 0 2px; }
+.sch-post { display: inline-block; font-size: 12px; color: var(--red); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; margin-bottom: 10px; }
+.sch-month { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--gray-200); border-radius: 99px; background: white; margin-bottom: 10px; }
+.sch-month button { width: 44px; height: 44px; border: 0; background: none; color: var(--red); font-size: 22px; cursor: pointer; }
+.sch-month button:disabled { opacity: 0.3; cursor: not-allowed; }
+.sch-list { display: flex; flex-direction: column; gap: 8px; }
+.sch-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; font-family: inherit; color: var(--gray-800); background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); cursor: pointer; }
+.sch-row:hover { border-color: var(--red-m); }
+.sch-row > i { color: var(--red); }
+.sch-date { width: 48px; flex: none; text-align: center; font-size: 11px; line-height: 1.4; padding: 4px 0; border-radius: var(--radius-sm); background: var(--red-l); color: var(--red-d); }
+.sch-date b { display: block; font-size: 20px; line-height: 1.2; }
+.sch-main { flex: 1; min-width: 0; font-size: 14px; }
+.sch-main b { display: block; font-weight: 600; }
+.sch-main small { display: block; font-size: 12px; color: var(--gray-600); }
+.sch-done { font-size: 11px; color: var(--gray-600); background: white; border: 1px solid var(--gray-200); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.sch-row.is-past { background: var(--gray-100); color: var(--gray-600); }
+.sch-row.is-past .sch-date { background: var(--gray-200); color: var(--gray-600); }
+.sch-row.is-past > i { color: var(--gray-600); }
+.sch-back { font-family: inherit; font-size: 13px; padding: 8px 16px; margin: 8px 0 12px; border: 1px solid var(--gray-200); border-radius: 99px; background: white; cursor: pointer; }
+.sch-when { font-size: 12px; font-weight: 600; color: var(--red); }
+.sch-block { border: 1px solid var(--gray-200); border-radius: var(--radius); background: white; padding: 10px 14px; margin-bottom: 8px; font-size: 13px; }
+.sch-block b { color: var(--red-d); }
+.sch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* ── SHORTCUTS ────────────────────────────────────────────── */
+.shortcut-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 28px; }
+.shortcut { text-align: left; font-family: inherit; padding: 10px 14px; border: 1px solid var(--red); border-radius: var(--radius); background: var(--red-l); color: var(--red-d); cursor: pointer; }
+.shortcut b { display: block; font-size: 14px; font-weight: 600; }
+.shortcut small { font-size: 12px; }
+.shortcut.main { background: var(--red); color: white; }
+
+/* ── EVENT ALBUMS ─────────────────────────────────────────── */
+.alb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.alb-card { padding: 0; overflow: hidden; text-align: left; font-family: inherit; color: var(--gray-800); background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); cursor: pointer; }
+.alb-cover { display: block; position: relative; aspect-ratio: 4 / 5; background: var(--red-l); }
+.alb-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.alb-info { display: block; padding: 6px 8px; font-size: 12px; line-height: 1.5; }
+.alb-info b { display: block; font-weight: 600; }
+.alb-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.facts-head .hub-switch-btn { font-family: inherit; font-size: 13px; }
+@media (max-width: 900px) and (min-width: 769px) { .nav-center { gap: 14px; } }
+
+.sch-type { display: inline-block; font-size: 11px; line-height: 1.6; padding: 0 9px; margin-bottom: 3px; border-radius: 99px; }
+.sch-type.show     { background: #FEE2E2; color: #7F1D1D; }
+.sch-type.live     { background: #DBEAFE; color: #1E3A8A; }
+.sch-type.event    { background: #FEF3C7; color: #78350F; }
+.sch-type.fanmeet  { background: #EDE9FE; color: #4C1D95; }
+.sch-type.birthday { background: #FCE7F3; color: #831843; }
+.sch-type.shoot    { background: #E4E4E7; color: #3F3F46; }
+.sch-type.private  { background: #27272A; color: #FFFFFF; }
+.sch-type.special  { background: #CCFBF1; color: #134E4A; }
+
+/* On Pop card: one main button, quieter secondary row, plain app links */
+.ucard-next { margin: 10px 0 16px; }
+.ucard-main-row .ucard-btn { display: flex; justify-content: center; width: 100%; }
+.ucard-sub-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ucard-sub-row .ucard-btn-outline, .ucard-sub-row .ucard-btn-hub { padding: 7px 14px; font-size: 12.5px; }
+.ucard-btn-hub.small { background: white; border-color: var(--gray-200); color: var(--gray-600); }
+.ucard-btn-hub.small:hover { border-color: var(--red); color: var(--red); background: var(--red-l); }
+.ucard-app { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 16px; padding: 0; border: 0; background: none; font-size: 12px; color: var(--gray-600); }
+
+/* ===== ตัวอย่าง On Pop / โซ่รักอัคนี + ภาพประกาศย่อได้ ===== */
+.pv-block { margin-top: 36px; }
+.pv-desc { font-size: 13px; color: var(--gray-600); margin: -6px 0 14px; }
+/* ลิงก์ดูทั้งหมด: คอมพิวเตอร์ = ชิดขวาบรรทัดหัวข้อ · มือถือ = ปุ่มกรอบใต้การ์ด */
+.pv-link-top { margin-left: auto; font-size: 13px; }
+.pv-link-top a { color: var(--red); }
+.pv-link-top a:hover { text-decoration: underline; }
+.pv-link-btn { display: none; margin-top: 12px; }
+.pv-link-btn a {
+  display: block; text-align: center; padding: 10px 14px;
+  border: 1px solid var(--red); border-radius: 999px;
+  color: var(--red); font-size: 13px; font-weight: 600;
+}
+@media (max-width: 640px) {
+  .pv-link-top { display: none; }
+  .pv-link-btn { display: block; }
+}
+.sh-ann-bar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 10px; margin-bottom: 8px;
+  border: 1px solid var(--gray-200); border-radius: 12px;
+  background: rgba(0,0,0,.02);
+}
+.sh-ann-thumb {
+  flex: none; width: 64px; height: 80px; padding: 0; border: 0;
+  border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--gray-100);
+}
+.sh-ann-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sh-ann-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sh-ann-text b { font-size: 14px; }
+.sh-ann-text small { font-size: 12px; color: var(--gray-400); }
+.sh-ann-toggle {
+  flex: none; font: inherit; font-size: 12px; padding: 6px 12px;
+  border: 1px solid var(--gray-200); border-radius: 999px;
+  background: #fff; cursor: pointer; color: var(--gray-600);
+}
+.sh-ann-toggle:hover { color: var(--red); border-color: var(--red); }
+
+/* ===== สไลด์รูปในการ์ดงาน ===== */
+.ucard-slider { position: absolute; inset: 0; overflow: hidden; background: #3d1015; touch-action: pan-y; }
+.ucard-slides { display: flex; height: 100%; transition: transform .3s ease; }
+.ucard-slide {
+  flex: none; width: 100%; height: 100%;
+  background-size: contain; background-repeat: no-repeat; background-position: center;
+}
+.ucard-sl-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.9); color: #3d1015; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.ucard-sl-btn.prev { left: 8px; }
+.ucard-sl-btn.next { right: 8px; }
+.ucard-sl-btn:hover { background: #fff; }
+.ucard-sl-count {
+  position: absolute; top: 8px; right: 10px;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 11px;
+  border-radius: 999px; padding: 1px 9px;
+}
+.ucard-sl-dots { position: absolute; bottom: 8px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; }
+.ucard-sl-dots button {
+  width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative;
+}
+.ucard-sl-dots button::before {
+  content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 8px;
+  border-radius: 50%; background: rgba(255,255,255,.5);
+}
+.ucard-sl-dots button.on::before { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .ucard-slides { transition: none; } }
