@@ -1378,7 +1378,7 @@ const SU = {
     // รูปที่ทางรายการโพสต์ลง Facebook / X — กดแล้วออกไปที่โพสต์ต้นทาง
     social: [
       // { ep: 0, platform: "Facebook", title_th: "[ข้อความโพสต์]", title_en: "[Post text]", url: "https://...", image: "images/show-post1.jpg" },
-      { ep: 0, platform: "X",        title_th: "ภาพบรรยากาศ “SOFT OPENING SPECIAL EP.0 ", title_en: "Moments from the SOFT OPENING SPECIAL EP.0 of ON POP", url: "https://x.com/Ch7HD/status/2123637363951984975?a=CEgz3Zocm7miu34pRaA&s=20", image: "images/ep0.jpg" },
+      { ep: 0, platform: "X",        title_th: "ภาพบรรยากาศ “SOFT OPENING SPECIAL EP.0 ", title_en: "Moments from the SOFT OPENING SPECIAL EP.0 of ON POP", url: "https://x.com/Ch7HD/status/2123637363951984975?a=CEgz3Zocm7miu34pRaA&s=20", image: "images/onpop/ep0.jpg" },
       { ep: 1, platform: "X",        title_th: "ภาพบรรยากาศ “ON POP SPECIAL EP.1 ", title_en: "Moments from the SPECIAL EP.1 of ON POP", url: "https://x.com/Ch7HD/status/2128820908748046596?a=eep9yBjNmYHLumHgerU&s=20", image: "images/onpop/ep1.jpg" },
 
     ],
