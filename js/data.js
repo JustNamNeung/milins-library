@@ -1345,7 +1345,7 @@ const SU = {
 
     // ภาพประกาศใหญ่ (รูปที่ประกาศว่าน้ำหนึ่งเป็นพิธีกร) — ไม่ใส่ image = ไม่แสดง
     announce: {
-      image:      "images/onpop/host-announce.png",
+      image:      "images/onpop/host-announce-2.png",
       caption_th: "[Host Namneung · 16/11/2026]",
       caption_en: "[Host Namneung · 16/11/2026]",
     },
