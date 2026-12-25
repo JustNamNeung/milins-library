@@ -839,6 +839,10 @@ function renderUpcoming() {
         <a class="ucard-btn" href="${x.url}" target="_blank" rel="noopener">
           <i class="ti ti-ticket"></i> ${t('ซื้อบัตร', 'Buy tickets')} · ${x.name}
         </a>`).join('');
+      const infoBtn = u.info_url && u.info_url.startsWith('http') ? `
+        <a class="ucard-btn-outline" href="${u.info_url}" target="_blank" rel="noopener">
+          ${t('ดูรายละเอียดเพิ่มเติม', 'More details')} <i class="ti ti-external-link"></i>
+        </a>` : '';
       return `
         <div class="upcoming-card fade-in">
           <div class="ucard-topbar">
@@ -857,7 +861,7 @@ function renderUpcoming() {
             <div class="ucard-title">${t(u.title_th, u.title_en)}</div>
             <div class="ucard-event-rows">${rows}</div>
             ${u.desc_th ? `<p class="ucard-desc">${t(u.desc_th, u.desc_en)}</p>` : ''}
-            ${ticketBtns ? `<div class="ucard-btn-row">${ticketBtns}</div>` : ''}
+            ${(ticketBtns || infoBtn) ? `<div class="ucard-btn-row">${ticketBtns}${infoBtn}</div>` : ''}
           </div>
         </div>
       `;
@@ -2002,6 +2006,7 @@ function scheduleDetailHtml(it, today) {
     ${it.tags ? `<div class="soc-tags">${it.tags.map(x => `<a class="soc-tag" href="https://x.com/search?q=${encodeURIComponent(x)}" target="_blank" rel="noopener">${x}</a>`).join('')}</div>` : ''}
     <div class="sch-actions">
       ${it.watch_url ? `<a class="ucard-btn" href="${it.watch_url}" target="_blank" rel="noopener"><i class="ti ti-player-play"></i> ${past ? t('ดูย้อนหลัง', 'Watch replay') : t('ลิงก์ดูงานนี้', 'Watch')}</a>` : ''}
+      ${it.info_url ? `<a class="ucard-btn-outline" href="${it.info_url}" target="_blank" rel="noopener">${t('ดูรายละเอียดเพิ่มเติม', 'More details')} <i class="ti ti-external-link"></i></a>` : ''}
       ${album >= 0 ? `<button class="ucard-btn-hub" onclick="schAlbum(${album})"><i class="ti ti-photo"></i> ${t('ดูภาพจากงานนี้', 'See photos')}</button>` : ''}
     </div>`;
 }

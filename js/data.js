@@ -134,6 +134,12 @@ const SU = {
   
     // MV
     {
+      category: "mv", title_th: "Christmas or Kiss me - SERTIST", title_en: "Christmas or Kiss me - SERTIST", year: 2026 , date: "2026-12-25" ,
+      image: "https://img.youtube.com/vi/J46Jh0fL1Rg/maxresdefault.jpg",
+      youtube_url: "https://youtu.be/J46Jh0fL1Rg?si=MCTZdi7dsXq33P05",
+      role: "singer",
+    },
+    {
       category: "mv", title_th: "[Live Session] สมดุลรัก (balance) - Namneung Milin", title_en: "[Live Session] สมดุลรัก (balance) - Namneung Milin", year: 2026 , date: "2026-10-12" ,
       image: "https://img.youtube.com/vi/QEJVvTitzIg/maxresdefault.jpg",
       youtube_url: "https://youtu.be/QEJVvTitzIg?si=sr1n4GDPKXJkHl57",
@@ -276,7 +282,11 @@ const SU = {
       watch_platforms: [
          { name: "Ch7ON",   url: "https://www.ch7.com/th/originals/onpop/1796383223838/" },
          { name: "YouTube", url: "https://www.youtube.com/live/mbEJCIJvMAY?si=Z7c6aXnZRTT8nrRO" },] },
-
+    //24122026
+    { category: "variety", type: "on_pop", ep: 2, guest_th: "SLAMDUCK", guest_en: "SLAMDUCK", year: 2026, image: "https://img.youtube.com/vi/pZaROtbeYqw/maxresdefault.jpg",
+      watch_platforms: [
+        { name: "Ch7ON",   url: "https://www.ch7.com/th/originals/onpop/1798110074091/" },
+        { name: "YouTube", url: "https://www.youtube.com/live/pZaROtbeYqw?si=X-0eZFH5QyWcgd6B" },] },
 
     //26092026
     { category: "variety", type: "game_show", title_th: "รู้หน้า ไม่รู้ใคร EP.179", title_en: "WhosThat EP.179", year: 2026, image: "https://img.youtube.com/vi/DvXpUfkPlFw/maxresdefault.jpg", youtube_url: "https://youtu.be/DvXpUfkPlFw?si=eu6KNOGOANS9HsGl" },
@@ -1071,7 +1081,7 @@ const SU = {
     // ── ตารางงาน (อัปเดตมือ) ───────────────────────────────────────────
   // แก้อะไรในนี้แล้ว อย่าลืมเปลี่ยน updated · วันที่ใช้รูปแบบ "ปี-เดือน-วัน" (ค.ศ.)
   schedule: {
-    updated: "2026-12-21",
+    updated: "2026-12-25",
 
     // ลิงก์โพสต์ตารางงานประจำเดือนของค่ายใน X · เดือนที่ไม่ใส่จะลิงก์ไปหน้า X ของค่ายแทน
     posts: {
@@ -1184,6 +1194,16 @@ const SU = {
         watch_url: "https://www.ch7.com/th/originals/onpop/",
         tags: ["ONPOP X SLAMDUCK", "#OnPop", "#OnPopXSLAMDUCK", "#HostNamneungOnPop"],
       },
+      {
+        date: "2027-02-13", type: "แฟนมีต",
+        title_th: "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE", title_en: "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE",
+        time: "17.00 น. เป็นต้นไป",
+        place_th: "NT AUDITORIUM อาคาร 9 ชั้น 2 บมจ. NT สำนักงานใหญ่ แจ้งวัฒนะ", place_en: "NT AUDITORIUM, 2nd Floor, Building 9, NT PCL Headquarter Chaengwattana",
+        note_th: "บัตร ฿4,800 / ฿3,800 / ฿2,800 / ฿1,800 · เปิดจำหน่ายผ่าน Ticketmelon วันเสาร์ที่ 16 ม.ค. 2570 เวลา 12:00 น.",
+        note_en: "Tickets THB 4,800 / 3,800 / 2,800 / 1,800 · On sale via Ticketmelon on Sat 16 Jan 2027 at 12:00 PM",
+        info_url: "https://x.com/themansionofgft/status/2136054324958503302?s=20",
+        tags: ["#Sertist_Channel", "#Sertist1stFanmeeting", "#TheMansionofGreatFortune", "#เซอร์ติสท์ณคฤหาสน์มหาเฮง"],
+      },
     ],
   },
 
@@ -1207,8 +1227,8 @@ const SU = {
       image:       "images/onpop/onpop-card.jpg",
       desc_th: "เปิดสวิตช์ความ POPULAR ของเหล่าศิลปินที่ทุกคนชื่นชอบ ON POP รายการที่น้ำหนึ่งรับหน้าที่เป็นพิธีกร ชวนแขกรับเชิญมาร่วมพูดคุยและแบ่งปันเรื่องราวในทุกตอน",
       desc_en: "Switch on the POPULAR side of the artists you love! Join Namneung as she hosts ON POP, welcoming guests to chat and share their stories in every episode.",
-      next_th: "ตอนถัดไป: พฤ. 24 ธ.ค. · 16.00 น. · แขกรับเชิญ SLAMDUCK",      // ← เพิ่ม
-      next_en: "Next episode: Thu 24 Dec · 4:00 PM · Guest: SLAMDUCK",      // ← เพิ่ม
+      next_th: "ตอนถัดไป: EP.3 รอประกาศวันออนแอร์",      // ← เพิ่ม
+      next_en: "Next episode: EP.3 — air date TBA",      // ← เพิ่ม
       watch_platforms: [
         { name: "Ch7ON",          url: "https://www.ch7.com/th/originals/onpop/" },
         { name: "YouTube Ch7HD", url: "https://www.youtube.com/@ch7hd/streams" },
@@ -1224,22 +1244,39 @@ const SU = {
       category:    "event",
       title_th:    "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE",
       title_en:    "SERTIST 1st FAN MEETING THE MANSION OF GREAT FORTUNE",
-      badge_th:    "เร็วๆ นี้",
-      badge_en:    "Coming soon",
-      desc_th:     "รอประกาศรายละเอียด",
-      desc_en:     "Details to be announced",
+      badge_th:    "13 ก.พ. 2570",
+      badge_en:    "13 Feb 2027",
+      premiere_th: "วันเสาร์ที่ 13 กุมภาพันธ์ 2570 เวลา 17:00 น.",
+      premiere_en: "Saturday, February 13, 2027 at 5:00 PM",
+      venue_th:    "NT AUDITORIUM, อาคาร 9 ชั้น 2 บมจ. NT สำนักงานใหญ่ แจ้งวัฒนะ (TOT เดิม)",
+      venue_en:    "NT AUDITORIUM, 2nd Floor, Building 9, NT PCL Headquarter Chaengwattana (formerly TOT PCL HQ)",
+      price:       "฿4,800 / ฿3,800 / ฿2,800 / ฿1,800",
+      platform:    "Ticketmelon",
+      ticket_sale_th: "เปิดจำหน่ายบัตรวันเสาร์ที่ 16 มกราคม 2570 เวลา 12:00 น.",
+      ticket_sale_en: "Tickets available from Saturday, January 16, 2027 at 12:00 PM",
+      info_url:    "https://x.com/themansionofgft/status/2136054324958503302?s=20",
+      desc_th:     "ยินดีต้อนรับทุกท่านเข้าสู่คฤหาสน์มหาเฮง คฤหาสน์ที่เต็มไปด้วยความสนุกสนาน ความปัง ความฮา และความน่ารักแบบคูณสี่จากแก้ว น้ำหนึ่ง ปูเป้ และโมบาย ที่ขอเชิญแขกคนพิเศษร่วมเปิดบันทึกความทรงจำและรับความเฮงไปด้วยกันในแฟนมีตติ้งครั้งแรกของ SERTIST!",
+      desc_en:     "Welcome to The Mansion of Great Fortune, where joy, glamour, laughter, and four times the cuteness await from Kaew, Namneung, Pupé, and Mobye! Join them as special guests to make wonderful memories and share in the good fortune at SERTIST’s first fan meeting!",
       images:      ["images/sertist-group.jpg", "images/sertist-solo.jpg"],
-      // premiere_th: "วัน...ที่ ... 2569 เวลา ... น.",
-      // premiere_en: "Day, Month D, 2026 at ... ",
-      // venue_th:    "สถานที่จัดงาน",
-      // venue_en:    "Venue",
-      // price:       "฿... / ฿...",
-      // platform:    "Ticketmelon",
-      // ticket_sale_th: "เปิดจำหน่ายบัตรวัน... เวลา ... น.",
-      // ticket_sale_en: "Tickets available from ... at ...",
       // ticket_urls: [
       //   { name: "Ticketmelon", url: "https://..." },
       // ],
+    },
+    {
+      category:    "mv",
+      title_th:    "Christmas or Kiss me - SERTIST | Original by BENZKHAOKHWAN",
+      title_en:    "Christmas or Kiss me - SERTIST | Original by BENZKHAOKHWAN",
+      badge_th:    "เพลงใหม่ · คริสต์มาส",
+      badge_en:    "New song · Christmas",
+      premiere_th: "25 ธันวาคม 2026 เวลา 18:00 น.",
+      premiere_en: "25 December 2026 at 6:00 PM",
+      air_date:    "2026-12-25T18:00:00+07:00",   // ถึงเวลานี้การ์ดจะเปลี่ยนเป็น On Air เอง
+      youtube_id:  "J46Jh0fL1Rg",                // ← ใส่ id เมื่อได้ลิงก์ ตัวเล่นจะขึ้นในการ์ด
+      youtube_url: "https://youtu.be/J46Jh0fL1Rg?si=7XkeTrSc-GIlAWti",   // ← ลิงก์ YouTube เต็ม (ปุ่ม "ดูบน YouTube")
+      // listen_platforms: [{ name: "Spotify", url: "https://..." }],
+      platform:    "YouTube",
+      role_th:     "SERTIST",
+      role_en:     "SERTIST",
     },
     {
       category:    "mv",
@@ -1317,18 +1354,6 @@ const SU = {
       youtube_url: "https://youtu.be/_sNRIIuVGB4?si=2NpyKk02qvFXM-Aa",
     },
 
-    // ซ่อนไว้ก่อน รอประกาศแฟนมีตติ้งอย่างเป็นทางการ
-    //    {
-    //  type:      "placeholder",
-    //  category:  "event",
-    //  title_th:  "SERTIST Fan Meeting",
-    //  title_en:  "SERTIST Fan Meeting",
-    //  badge_th:  "กุมภาพันธ์ 2570",
-    //  badge_en:  "February 2027",
-    //  desc_th:   "รายละเอียดจะประกาศเร็ว ๆ นี้",
-    //  desc_en:   "Details to be announced soon.",
-    //},
-
   ],
 
   // ── ฮับรายการพิธีกร ────────────────────────────────────────────────
@@ -1359,11 +1384,16 @@ const SU = {
     episodes: [
       { ep: 0, guest_th: "BNK48 x CGM48", guest_en: "BNK48 x CGM48", date_th: "19/11/2026", date_en: "19/11/2026", url: "https://www.ch7.com/th/originals/onpop/1795086353349/", image: "https://img.youtube.com/vi/HDyeX7AWKCk/maxresdefault.jpg" },
       { ep: 1, guest_th: "เติ้ล มติมันท์", guest_en: "TLE MATIMUN", date_th: "04/12/2026", date_en: "04/12/2026", url: "https://www.ch7.com/th/originals/onpop/1796383223838/", image: "https://img.youtube.com/vi/mbEJCIJvMAY/maxresdefault.jpg" },
+      { url: "https://www.ch7.com/th/originals/onpop/1796383223838/", image: "https://img.youtube.com/vi/mbEJCIJvMAY/maxresdefault.jpg" },
+
+      { ep: 2, guest_th: "SLAMDUCK", guest_en: "SLAMDUCK", date_th: "24/12/2026", date_en: "24/12/2026", url: "https://www.ch7.com/th/originals/onpop/1798110074091/", image: "https://img.youtube.com/vi/pZaROtbeYqw/maxresdefault.jpg" },
       // (ไม่ใส่ title ระบบตั้งชื่อ "On Pop EP.1 | แขกรับเชิญ: ชื่อแขก" ให้เอง · ใส่ title_th/title_en ถ้าอยากตั้งเอง)
     ],
     highlights: [
       { ep: 0, title_th: "Short Videos EP.0", title_en: "Short Videos EP.0", url: "https://www.ch7.com/th/shortvideo/watch/?id=82cd588b-57e1-4d56-9278-fa2220f0b883", image: "images/onpop/ep0.jpg" },
       { ep: 1, title_th: "Short Videos EP.1", title_en: "Short Videos EP.1", url: "https://www.ch7.com/th/shortvideo/watch/?id=9849411f-c75c-4c34-9258-7541cf6102d1", image: "images/onpop/ep1.jpg" },
+      { ep: 2, title_th: "Short Videos EP.2", title_en: "Short Videos EP.2", url: "https://x.com/Ch7HD/status/2136081456795623588?s=20", image: "images/onpop/ep2.jpg" },
+
 
     ],
     promo: [
@@ -1373,6 +1403,7 @@ const SU = {
       { ep: 0, title_th: "น้ำหนึ่ง มิลิญ เตรียมเป็นพิธีกรทาง CH7ON", title_en: "Namneung Milin to Host a New Show on CH7ON", url: "https://youtu.be/uBHOGe_ATLg?si=GtMssdD2W_3VNSeJ", image: "https://img.youtube.com/vi/uBHOGe_ATLg/maxresdefault.jpg" },
       { ep: 1, title_th: "เติ้ล มติมันท์ ประเดิมรายการ รายการ ON POP EP.1 เมาท์มอยสุดจอย กับ น้ำหนึ่ง มิลิญ", title_en: "Tle Matimant Kicks Off ON POP EP.1 with a Fun-Filled Chat with Namneung Milin", url: "https://youtu.be/kgLLIO7WdEs?si=QZMi1DQmRGba2pOi", image: "https://img.youtube.com/vi/kgLLIO7WdEs/maxresdefault.jpg" },
       { ep: 1, title_th: "น้ำหนึ่ง มิลิญ พร้อมเปิดสตูฯ ต้อนรับหนุ่มหล่อ เติ้ล มติมันท์ ในรายการ ON POP", title_en: "Namneung Milin Welcomes Tle Matimant as a Guest on ON POP", url: "https://youtu.be/KPO98Iib9ns?si=xdSQQKOM3J8pboYl", image: "https://img.youtube.com/vi/KPO98Iib9ns/maxresdefault.jpg" },
+      { ep: 2, title_th: "น้ำหนึ่ง มิลิญ เตรียมเมาท์มอยกับ SLAMDUCK บอยกรุ๊ป Gen Alpha ใน ON POP", title_en: "Namneung Milin Gets Ready to Chat with SLAMDUCK, Gen Alpha Boy Group, on ON POP", url: "https://youtu.be/w3hlT65zuR4?si=zT_9VSwPgp3jOZ3J", image: "https://img.youtube.com/vi/w3hlT65zuR4/maxresdefault.jpg" },
 
     ],
     // รูปที่ทางรายการโพสต์ลง Facebook / X — กดแล้วออกไปที่โพสต์ต้นทาง
@@ -1380,6 +1411,7 @@ const SU = {
       // { ep: 0, platform: "Facebook", title_th: "[ข้อความโพสต์]", title_en: "[Post text]", url: "https://...", image: "images/show-post1.jpg" },
       { ep: 0, platform: "X",        title_th: "ภาพบรรยากาศ “SOFT OPENING SPECIAL EP.0 ", title_en: "Moments from the SOFT OPENING SPECIAL EP.0 of ON POP", url: "https://x.com/Ch7HD/status/2123637363951984975?a=CEgz3Zocm7miu34pRaA&s=20", image: "images/onpop/ep0.jpg" },
       { ep: 1, platform: "X",        title_th: "ภาพบรรยากาศ “ON POP SPECIAL EP.1 ", title_en: "Moments from the SPECIAL EP.1 of ON POP", url: "https://x.com/Ch7HD/status/2128820908748046596?a=eep9yBjNmYHLumHgerU&s=20", image: "images/onpop/ep1.jpg" },
+      { ep: 2, platform: "X",        title_th: "ภาพบรรยากาศ “ON POP EP.2 ", title_en: "Moments from the EP.2 of ON POP", url: "https://x.com/Ch7HD/status/2128820908748046596?a=eep9yBjNmYHLumHgerU&s=20", image: "images/onpop/ep2.jpg" },
 
     ],
   },
